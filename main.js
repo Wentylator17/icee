@@ -1,5 +1,6 @@
-const { app, BrowserWindow, ipcMain, screen, globalShortcut, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, screen, globalShortcut, shell, Tray, Menu, nativeImage } = require('electron');
 const path = require('path');
+const fs = require('fs');
 let win, ov, cfg = null;
 
 /* Automatyczne aktualizacje (electron-updater + GitHub Releases) */
@@ -9,6 +10,45 @@ let upd = { s: 'idle' };
 const preload = path.join(__dirname, 'preload.js');
 const icon = path.join(__dirname, process.platform === 'win32' ? 'icon.ico' : 'icon.png');
 app.setAppUserModelId('pl.icee.app');   // spójna ikona i grupowanie na pasku zadań Windows
+
+/* Praca w tle: ikona w zasobniku, zamknięcie okna tylko je chowa, opcjonalny start z Windows */
+const gotLock = app.requestSingleInstanceLock();   // tylko jedna kopia ICEE naraz
+if (!gotLock) app.quit();
+else app.on('second-instance', () => showWin());
+let tray = null, quitting = false, bgOn = true, hinted = false, labels = {};
+const AUTO_ARGS = ['--hidden'];
+const startHidden = process.argv.includes('--hidden');
+const DEFL = { open: 'Otwórz ICEE', ov: 'Celownik na ekranie', auto: 'Uruchamiaj z Windows', bg: 'Działaj w tle po zamknięciu okna',
+  quit: 'Zamknij ICEE', hint: 'ICEE działa w tle. Kliknij ikonę w zasobniku, aby otworzyć okno.' };
+const L = k => labels[k] || DEFL[k];
+const bgFile = () => path.join(app.getPath('userData'), 'bg.json');
+function loadBg() { try { bgOn = JSON.parse(fs.readFileSync(bgFile(), 'utf8')).bg !== false; } catch (e) {} }
+function saveBg() { try { fs.writeFileSync(bgFile(), JSON.stringify({ bg: bgOn })); } catch (e) {} }
+const autoOn = () => { try { return app.getLoginItemSettings({ args: AUTO_ARGS }).openAtLogin; } catch (e) { return false; } };
+function bgState() { return { bg: bgOn, auto: autoOn(), packaged: app.isPackaged }; }
+function pushBg() { win && !win.isDestroyed() && win.webContents.send('bg', bgState()); }
+function setBg(v) { bgOn = !!v; saveBg(); pushBg(); }
+function setAuto(v) { if (!app.isPackaged) return; try { app.setLoginItemSettings({ openAtLogin: !!v, args: AUTO_ARGS }); } catch (e) {} pushBg(); }
+function showWin() { if (!win || win.isDestroyed()) return; if (win.isMinimized()) win.restore(); win.show(); win.focus(); }
+function trayMenu() {
+  return Menu.buildFromTemplate([
+    { label: L('open'), click: showWin },
+    { label: L('ov'), type: 'checkbox', checked: !!ov, click: () => setOverlay(!ov) },
+    { type: 'separator' },
+    { label: L('auto'), type: 'checkbox', checked: autoOn(), enabled: app.isPackaged, click: m => setAuto(m.checked) },
+    { label: L('bg'), type: 'checkbox', checked: bgOn, click: m => setBg(m.checked) },
+    { type: 'separator' },
+    { label: L('quit'), click: () => { quitting = true; app.quit(); } }
+  ]);
+}
+function makeTray() {
+  let img = nativeImage.createFromPath(icon);
+  if (process.platform !== 'win32') img = img.resize({ width: 16, height: 16 });
+  tray = new Tray(img);
+  tray.setToolTip('ICEE');
+  tray.on('click', showWin);
+  tray.on('right-click', () => tray.popUpContextMenu(trayMenu()));
+}
 
 /* Skróty profili (Keybinds): wciśnięcie klawisza podmienia celownik */
 let toggleKey = 'F8', binds = [], curBind = null;
@@ -84,11 +124,19 @@ function bindKey(k) {
 }
 
 app.whenReady().then(() => {
+  if (!gotLock) return;
+  loadBg();
   win = new BrowserWindow({ width: 1000, height: 640, minWidth: 820, minHeight: 540, backgroundColor: '#050506',
-    frame: false, icon,
+    frame: false, icon, show: false,
     webPreferences: { preload } });
   win.setMenuBarVisibility(false);
   win.loadFile('index.html');
+  win.once('ready-to-show', () => { if (!startHidden) win.show(); });
+  win.on('close', e => {
+    if (quitting || !bgOn || !tray) return;      // zamknięcie normalne
+    e.preventDefault(); win.hide();               // praca w tle: tylko chowamy okno
+    if (!hinted) { hinted = true; try { tray.displayBalloon({ title: 'ICEE', content: L('hint'), iconType: 'info' }); } catch (x) {} }
+  });
   win.on('closed', () => app.quit());
   win.on('focus', () => { winFocused = true; bindKey(toggleKey); });
   win.on('blur', () => { winFocused = false; bindKey(toggleKey); });
@@ -107,8 +155,11 @@ app.whenReady().then(() => {
   ipcMain.handle('hook-ok', () => !!hook);
   ipcMain.handle('app-info', () => ({ ver: app.getVersion(), packaged: app.isPackaged, upd }));
   ipcMain.on('upd-check', () => { if (upd.s !== 'checking' && upd.s !== 'downloading') checkUpd(); });
-  ipcMain.on('upd-install', () => { if (autoUpdater && upd.s === 'ready') { globalShortcut.unregisterAll(); autoUpdater.quitAndInstall(true, true); } });
+  ipcMain.on('upd-install', () => { if (autoUpdater && upd.s === 'ready') { quitting = true; globalShortcut.unregisterAll(); autoUpdater.quitAndInstall(true, true); } });
   ipcMain.handle('hotkey', (_, k) => bindKey(k));
+  ipcMain.handle('bg-get', () => bgState());
+  ipcMain.handle('bg-set', (_, o) => { if (o && 'bg' in o) setBg(o.bg); if (o && 'auto' in o) setAuto(o.auto); return bgState(); });
+  ipcMain.on('tray-labels', (_, o) => { const n = {}; for (const k in DEFL) if (o && typeof o[k] === 'string') n[k] = o[k].slice(0, 160); labels = n; });
   ipcMain.handle('keys', (_, o) => {
     binds = ((o && o.binds) || []).filter(b => b && b.key && b.cfg);
     // sprawdź, które klawisze są wolne (nie zajęte przez inny program)
@@ -118,6 +169,8 @@ app.whenReady().then(() => {
     return { free };
   });
   bindKey('F8');
+  makeTray();
   initUpdater();
 });
+app.on('before-quit', () => { quitting = true; });
 app.on('will-quit', () => { globalShortcut.unregisterAll(); try { hook && hookOn && hook.stop(); } catch (e) {} });

@@ -452,6 +452,12 @@ body.prem #pbadge{display:flex}
     <div class="ptitle">Język</div>
     <div class="langs" id="langs" data-noi18n></div>
    </div>
+   <div class="panel" id="bgPanel">
+    <div class="ptitle">Działanie w tle</div>
+    <div class="sw" style="margin-top:4px"><span>Działaj w tle po zamknięciu okna</span><div class="tg" id="bgOn"></div></div>
+    <div class="sw" style="margin-top:16px"><span>Uruchamiaj z Windows</span><div class="tg" id="autoOn"></div></div>
+    <div class="phelp" style="margin-top:14px">ICEE zostaje w zasobniku systemowym obok zegara. Celownik i skróty klawiszowe działają dalej. Aby zamknąć całkowicie, kliknij ikonę prawym przyciskiem i wybierz „Zamknij ICEE”.</div>
+   </div>
    <div class="panel" id="updPanel">
     <div class="ptitle">Aktualizacje</div>
     <div class="lstat" id="ustat"><span class="dotl"></span><div><b id="uT">Wersja</b><small id="uS"></small></div></div>
@@ -506,7 +512,7 @@ async function checkKey(k){
  return {ok:true,exp,expired:exp<=Date.now()/1000,id:[...pl.slice(1,9)].map(x=>x.toString(16).padStart(2,'0')).join('')}}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const bridge=window.api||{appInfo(){return Promise.resolve({ver:'dev',packaged:false,upd:{s:'dev'}})},updCheck(){},updInstall(){},onUpd(){},cx(){},overlay(){},onOverlayState(){},win(){},hotkey(){return Promise.resolve(true)},keys(){return Promise.resolve({free:[]})},bindTest(){},typing(){},openLink(u){window.open(u,'_blank')},hookOk(){return Promise.resolve(true)}};
+const bridge=window.api||{bgGet(){return Promise.resolve({bg:true,auto:false,packaged:false})},bgSet(){return Promise.resolve({bg:true,auto:false,packaged:false})},onBg(){},trayLabels(){},appInfo(){return Promise.resolve({ver:'dev',packaged:false,upd:{s:'dev'}})},updCheck(){},updInstall(){},onUpd(){},cx(){},overlay(){},onOverlayState(){},win(){},hotkey(){return Promise.resolve(true)},keys(){return Promise.resolve({free:[]})},bindTest(){},typing(){},openLink(u){window.open(u,'_blank')},hookOk(){return Promise.resolve(true)}};
 
 /* Potwierdzenie i powiadomienia */
 function ask(title,text,ok,danger=true){return new Promise(res=>{
@@ -671,6 +677,17 @@ $('#uChk').onclick=()=>bridge.updCheck();
 $('#uInst').onclick=()=>bridge.updInstall();
 bridge.onUpd(renderUpd);
 bridge.appInfo().then(i=>{appVer=i.ver;renderUpd(i.upd)}).catch(()=>renderUpd({s:'dev'}));
+/* Praca w tle + etykiety menu zasobnika (tłumaczone na wybrany język) */
+(function(){
+ const bgT=$('#bgOn'),auT=$('#autoOn');
+ const TL={open:'Otwórz ICEE',ov:'Celownik na ekranie',auto:'Uruchamiaj z Windows',bg:'Działaj w tle po zamknięciu okna',quit:'Zamknij ICEE',hint:'ICEE działa w tle. Kliknij ikonę w zasobniku, aby otworzyć okno.'};
+ const paint=s=>{if(!s)return;bgT.classList.toggle('on',!!s.bg);auT.classList.toggle('on',!!s.auto);auT.style.opacity=s.packaged?'':'.35'};
+ bridge.bgGet().then(paint).catch(()=>{});bridge.onBg(paint);
+ bgT.onclick=()=>bridge.bgSet({bg:!bgT.classList.contains('on')}).then(paint);
+ auT.onclick=()=>bridge.bgSet({auto:!auT.classList.contains('on')}).then(paint);
+ const send=()=>bridge.trayLabels(Object.fromEntries(Object.entries(TL).map(([k,v])=>[k,I18N.tr(v,I18N.lang)])));
+ send();I18N.onChange(send);
+})();
 
 /* Celownik */
 const D=[
