@@ -1,7 +1,7 @@
 {
   "name": "icee",
   "productName": "ICEE",
-  "version": "1.0.4 repaired",
+  "version": "1.0.5",
   "description": "ICEE menu",
   "author": "ICEE",
   "main": "main.js",
