@@ -21,6 +21,7 @@
   "build": {
     "appId": "pl.icee.app",
     "productName": "ICEE",
+    "npmRebuild": false,
     "files": [
       "main.js",
       "preload.js",
