@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+#c{position:fixed;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;line-height:0;will-change:transform,opacity}
+#c>div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+</style></head><body><div id="c"></div>
+<script src="scene.js"></script>
+<script>
+/* 1 jednostka = 1 px na ekranie; widok 300x300 daje zapas na poświatę przy krawędziach */
+const host=document.getElementById('c');let curEl=null,ads=null,aimOn=false;
+const EASE=['linear','cubic-bezier(.2,.8,.2,1)','cubic-bezier(.34,1.56,.64,1)'];
+function mk(c){const d=document.createElement('div');d.innerHTML=Scene.svg(c,c.adv,300,150);return d}
+/* animacja celowania: cały celownik płynnie przechodzi do stanu "celuję" i z powrotem */
+function applyAim(instant){
+ const a=ads&&ads.on?ads:null,on=!!(a&&aimOn),ms=instant||!a?0:Math.max(0,+a.ms||0),ez=a?(EASE[a.ease|0]||EASE[1]):'linear';
+ host.style.transition=ms?`transform ${ms}ms ${ez},opacity ${ms}ms ${ez}`:'none';
+ host.style.transform=on?`translate(${+a.x||0}px,${+a.y||0}px) rotate(${+a.rot||0}deg) scale(${(a.scale==null?100:+a.scale)/100})`:'none';
+ host.style.opacity=on?(a.op==null?100:+a.op)/100:1;
+}
+window.api.onCx((c,o)=>{
+ ads=c.adv&&c.adv.ads||null;applyAim(true);
+ const n=mk(c),ms=o&&o.fade?(o.ms==null?120:+o.ms):0;
+ if(!curEl||!ms){host.innerHTML='';host.appendChild(n);curEl=n;return}
+ /* płynne przejście między profilami: stary celownik rozpływa się i powiększa, nowy "wskakuje" z powiększenia */
+ const old=curEl;curEl=n;host.appendChild(n);
+ n.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'scale(1)'}],{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)'});
+ const a=old.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.35)'}],{duration:ms,easing:'ease-in',fill:'forwards'});
+ a.onfinish=()=>old.remove();
+});
+window.api.onAim(v=>{aimOn=v;applyAim(false)});
+</script></body></html>

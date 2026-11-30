@@ -1,0 +1,1131 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>ICEE</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#9ad8ff;--bg:#050506;--p1:#0b0b0d;--ln:#17171b;--tx:#ececf1;--mu:#797984}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:14px Inter,system-ui,sans-serif;user-select:none}
+#app{display:flex;height:100%}
+aside{width:216px;padding:40px 14px 14px;display:flex;flex-direction:column;border-right:1px solid var(--ln);-webkit-app-region:drag}
+aside *{-webkit-app-region:no-drag}
+.logo{margin:0 6px 26px}.logo svg{width:100%;overflow:visible;display:block}
+nav{flex:1;display:flex;flex-direction:column;gap:2px}
+.tab{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:var(--mu);padding:11px 12px;border-radius:10px;font:500 14px Inter;cursor:pointer;position:relative;transition:.15s}
+.tab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tab:hover{color:var(--tx)}
+.tab.on{color:#fff;background:#ffffff0d}
+.tab.on::before{content:"";position:absolute;left:-14px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--acc)}
+.bot{border-top:1px solid var(--ln);padding-top:10px}
+main{flex:1;overflow:auto;padding:44px 40px 30px}
+.page{display:none}.page.on{display:block}
+h2{margin:0 0 4px;font-size:22px;font-weight:600;letter-spacing:-.3px}
+.sub{color:var(--mu);margin:0 0 26px;font-size:13px}
+.btn{background:var(--acc);color:#000;border:0;border-radius:10px;padding:9px 16px;font:600 13px Inter;cursor:pointer}
+.btn.g{background:#ffffff0d;color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:16px;overflow:hidden;cursor:pointer;position:relative;transition:.2s}
+.card:hover{border-color:#ffffff2e;transform:translateY(-2px)}
+.card .im{height:150px;background-size:cover;background-position:center}
+.card .t{padding:14px 16px 16px;font-weight:600;text-align:center}
+input[type=text],input[type=password],textarea{width:100%;background:#0e0e11;border:1px solid var(--ln);color:var(--tx);border-radius:10px;padding:11px 12px;font:14px Inter;margin:6px 0 14px;outline:0;user-select:text}
+input:focus,textarea:focus{border-color:#ffffff40}
+textarea{resize:none}
+.langs{display:flex;flex-wrap:wrap;gap:8px}
+.langs .btn.on{background:linear-gradient(135deg,#fff,var(--acc));color:#000}
+.panel{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:20px;max-width:460px}
+.lbl{font-size:12px;color:var(--mu)}
+.modal{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;padding:30px;z-index:9}
+.box{background:var(--p1);border:1px solid var(--ln);border-radius:18px;max-width:540px;width:100%;max-height:100%;overflow:auto}
+.box .im{height:240px;background-size:cover;background-position:center}
+.box .c{padding:24px}.box h3{margin:0 0 10px;font-size:20px}.box p{margin:0 0 20px;color:#b8b8c2;line-height:1.6;white-space:pre-wrap;user-select:text}
+.cx{display:grid;grid-template-columns:240px minmax(0,1fr);gap:30px;align-items:start;max-width:760px}
+.left{position:sticky;top:16px;align-self:start}
+.prev{width:240px;height:240px;border-radius:16px;border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#1b1d22,#0b0b0d)}
+.sw{display:flex;align-items:center;justify-content:space-between;margin-top:16px;color:var(--tx)}
+.tg{width:42px;height:24px;border-radius:12px;background:#26262b;position:relative;cursor:pointer;transition:.2s;flex:none}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.tg.on{background:var(--acc)}.tg.on::after{left:21px;background:#000}
+.key{color:var(--mu);font-size:12px;margin-top:8px}
+.ctrls{min-width:0}
+.grp{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:6px 18px;margin-bottom:14px}
+.ctl{padding:12px 0;border-bottom:1px solid var(--ln)}.ctl:last-child{border:0}
+.top{display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px}
+.top span{color:var(--mu)}.top output{font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;outline:0;margin:0;background:linear-gradient(to right,var(--acc) var(--p,50%),#26262b var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff14;cursor:pointer}
+.seg{display:flex;background:#0e0e11;border:1px solid var(--ln);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;background:none;border:0;color:var(--mu);padding:8px;border-radius:8px;font:500 13px Inter;cursor:pointer}
+.seg button.on{background:#ffffff14;color:#fff}
+.cols{display:flex;gap:10px;flex-wrap:wrap}
+.dot{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid transparent}
+.dot.on{border-color:#fff;box-shadow:0 0 0 2px #000 inset}
+.empty{color:var(--mu)}
+
+aside{position:relative;-webkit-app-region:no-drag}
+#drag{position:fixed;top:0;left:0;right:0;height:36px;-webkit-app-region:drag;z-index:0}
+#pill{position:absolute;top:0;left:0;width:0;height:0;border-radius:10px;background:#ffffff12;opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.3,1.3,.5,1),width .3s,height .3s,opacity .3s}
+#pill::before{content:"";position:absolute;left:-14px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.tab{position:relative;z-index:1;overflow:hidden;font:500 15px Outfit,Inter,sans-serif;letter-spacing:.4px;transition:color .2s,background .2s,transform .12s}
+.tab.on{background:none;color:#fff}.tab.on::before{display:none}
+.tab:hover{color:#fff;background:#ffffff08}.tab.on:hover{background:none}
+.tab svg{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.tab .l{transition:transform .25s}
+.tab:hover svg{transform:scale(1.18) translateX(1px)}.tab:hover .l{transform:translateX(4px)}
+.tab:active{transform:scale(.96)}
+.tab[data-p=settings]:hover svg{transform:rotate(90deg) scale(1.1)}
+.dcb{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:var(--mu);padding:11px 12px;border-radius:10px;font:500 15px Outfit,Inter,sans-serif;letter-spacing:.4px;cursor:pointer;transition:color .2s,background .2s,transform .12s}
+.dcb svg{width:18px;height:18px;fill:currentColor;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.dcb:hover{color:#8b95ff;background:#5865f21a}.dcb:hover svg{transform:scale(1.18)}.dcb:hover .l{transform:translateX(4px)}.dcb .l{transition:transform .25s}.dcb:active{transform:scale(.96)}
+.tab.on svg{color:var(--acc);filter:drop-shadow(0 0 6px var(--acc))}
+.rip{position:absolute;border-radius:50%;background:#ffffff2e;transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+h2{font:600 28px Outfit,Inter,sans-serif;letter-spacing:.2px}
+.page.on{animation:pg .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes pg{from{opacity:0;transform:translateY(12px)}}
+.card{animation:pg .5s both}.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}
+#lt{animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{from{filter:drop-shadow(0 0 2px #9ad8ff44)}to{filter:drop-shadow(0 0 9px #9ad8ffaa)}}
+#behind,#front{transform-box:view-box;transform-origin:100px 26px;animation:sway 4.5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+.lk{animation:lkin .5s both}@keyframes lkin{from{opacity:0}}
+.sp{transform-box:fill-box;transform-origin:center;opacity:0;animation:tw 2.8s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+#wc{position:fixed;top:6px;right:8px;display:flex;gap:6px;z-index:100;-webkit-app-region:no-drag}
+.wb{width:32px;height:26px;border-radius:8px;background:none;border:0;padding:0;display:grid;place-items:center;cursor:pointer;transition:background .18s,transform .12s,box-shadow .18s}
+.wb svg{width:12px;height:12px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:stroke .18s}
+.wb.y svg{stroke:#ffbd2e}.wb.g svg{stroke:#28c840}.wb.r svg{stroke:#ff5f57}
+.wb.y:hover{background:#ffbd2e;box-shadow:0 0 14px #ffbd2e66}.wb.g:hover{background:#28c840;box-shadow:0 0 14px #28c84066}.wb.r:hover{background:#ff5f57;box-shadow:0 0 14px #ff5f5766}
+.wb:hover svg{stroke:#000}.wb:active{transform:scale(.88)}
+
+.cpick{position:relative;display:inline-block}
+.cdot{width:28px;height:28px;border-radius:50%;border:2px solid #ffffff55;cursor:pointer;padding:0;transition:transform .15s,box-shadow .2s}
+.cdot:hover{transform:scale(1.12);box-shadow:0 0 0 4px #ffffff14}
+.cpop{position:absolute;top:38px;left:0;z-index:30;width:196px;background:#0f0f13;border:1px solid #26262d;border-radius:14px;padding:14px;box-shadow:0 16px 40px #000c;opacity:0;pointer-events:none;transform:translateY(-6px) scale(.96);transform-origin:top left;transition:opacity .18s,transform .18s}
+.cpick.rt .cpop{left:auto;right:0;transform-origin:top right}
+.cpop.open{opacity:1;pointer-events:auto;transform:none}
+.cgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;justify-items:center}
+.cgrid .dot{width:24px;height:24px;transition:transform .15s}.cgrid .dot:hover{transform:scale(1.18)}
+.chex{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #1c1c22;font-size:12px;color:var(--mu)}
+.chex input{width:38px;height:24px;border:0;background:none;padding:0;cursor:pointer}
+
+.plist{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.pchip{display:flex;align-items:center;gap:6px;background:#ffffff0d;border:1px solid #1c1c22;border-radius:10px;padding:6px 6px 6px 12px;cursor:pointer;font-size:13px;transition:.15s}
+.pchip:hover{border-color:#ffffff33}.pchip.on{background:var(--acc);color:#000;border-color:transparent;font-weight:600}
+.pchip button{background:none;border:0;color:inherit;opacity:.55;cursor:pointer;font-size:16px;line-height:1;padding:0 5px;border-radius:6px}.pchip button:hover{opacity:1;background:#0003}
+.prow{display:flex;gap:8px;margin-bottom:6px}.prow input{margin:0;flex:1}
+.keybtn{width:100%;margin-top:12px;background:#0e0e11;border:1px solid #1c1c22;color:#fff;border-radius:10px;padding:10px;font:600 14px Outfit,Inter,sans-serif;letter-spacing:.6px;cursor:pointer;transition:.15s}
+.keybtn:hover:not(:disabled){border-color:var(--acc)}.keybtn:disabled{opacity:.35;cursor:default}
+.keybtn.cap{border-color:var(--acc);color:var(--acc);animation:kp 1s infinite}
+@keyframes kp{50%{box-shadow:0 0 0 4px #ffffff12}}
+#reset{margin-top:2px}
+
+/* --- minimalizm --- */
+.cx{grid-template-columns:240px minmax(0,1fr);gap:40px;max-width:780px}
+.prev{border:0;border-radius:20px;background:
+ linear-gradient(#ffffff0a,#ffffff0a) 50% 0/1px 100% no-repeat,linear-gradient(#ffffff0a,#ffffff0a) 0 50%/100% 1px no-repeat,#0c0c0f}
+.sw{margin-top:14px;font-size:13px}
+.sw+.sw{margin-top:12px}
+.keybtn{margin-top:10px;padding:8px;font-size:13px;border-radius:9px}
+.key{font-size:11.5px;margin-top:6px;min-height:14px}
+.grp{background:none;border:0;border-radius:0;padding:0;margin:0 0 6px}
+.grp+.grp{border-top:1px solid var(--ln);padding-top:10px;margin-top:6px}
+.ctl{padding:9px 0;border:0}
+.top{margin-bottom:9px;font-size:12.5px}
+.top span{color:var(--mu)}
+input[type=range]{height:3px}
+input[type=range]::-webkit-slider-thumb{width:13px;height:13px;box-shadow:0 0 0 4px #ffffff10}
+.seg{padding:2px;border-radius:9px}.seg button{padding:7px;font-size:12.5px;border-radius:7px}
+.lnk{background:none;border:0;color:var(--mu);font:500 12.5px Inter;cursor:pointer;padding:10px 0;transition:.15s}
+.lnk:hover{color:var(--tx)}
+.btn.sm{padding:7px 12px;font-size:12px;border-radius:9px}
+.btn.g.sm{background:#ffffff0d}.btn.g.sm:hover{background:#ffffff16}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.dng{background:#ff5f57;color:#fff}
+
+/* zapis w Crosshair */
+.cx{grid-template-columns:300px minmax(0,1fr);gap:36px;max-width:880px}
+.left{width:auto}
+.prev{width:100%;height:auto;aspect-ratio:1/1;overflow:hidden;border-radius:22px}
+.edopen{width:100%;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border:1px solid var(--ln);background:#ffffff08}
+.edopen:hover{background:#ffffff12;border-color:#ffffff33}
+.edopen svg,.edb svg,.tbb svg,.eyb svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.edopen svg{width:16px;height:16px;color:var(--acc)}
+.edopen small{color:var(--mu);font-weight:500;font-size:11.5px}
+@media (max-width:900px){.cx{grid-template-columns:232px minmax(0,1fr);gap:26px}}
+.psv{margin-bottom:18px}
+.pcap{font-size:12.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:9px}
+.pcap b{color:var(--tx);font-weight:600}
+.pcap .mod{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ffd166;box-shadow:0 0 8px #ffd16699;margin-left:8px;vertical-align:middle}
+.pbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pbtns .btn{padding:9px 6px;font-size:12.5px}
+.phelp{font-size:11.5px;color:#5d5d68;line-height:1.5;margin-top:9px}
+
+/* zakładka Profile */
+.plist2{display:flex;flex-direction:column;max-width:560px}
+.prow2{display:flex;align-items:center;gap:16px;padding:12px 4px;border-bottom:1px solid var(--ln);animation:pg .35s both}
+.prow2:last-child{border-bottom:0}
+.prow2 .pv{width:76px;height:76px;border-radius:14px;background:#0c0c0f;overflow:hidden;flex:none}
+.prow2 .inf{flex:1;min-width:0}
+.prow2 .nm{font:600 16px Outfit,Inter,sans-serif;display:flex;align-items:center;gap:8px}
+.prow2 .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow2 .tag{font:600 10.5px Inter;font-style:normal;background:var(--acc);color:#000;border-radius:5px;padding:2px 6px;flex:none}
+.prow2 .acts{display:flex;gap:4px;align-items:center}
+.ib{width:32px;height:32px;border-radius:9px;background:none;border:0;color:var(--mu);cursor:pointer;display:grid;place-items:center;transition:.15s}
+.ib:hover{background:#ffffff10;color:#fff}.ib.d:hover{background:#ff5f5722;color:#ff7b7b}
+.ib svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pempty{color:var(--mu);font-size:13px;line-height:1.7;padding:6px 0;max-width:420px}
+
+/* edytor zaawansowany */
+#ed{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column}
+#ed.open{display:flex;animation:pg .3s both}
+.edh{height:52px;flex:none;display:flex;align-items:center;gap:6px;padding:8px 130px 0 14px;border-bottom:1px solid var(--ln);-webkit-app-region:drag}
+.edh>*{-webkit-app-region:no-drag}
+.edh .ttl{font:600 16px Outfit,Inter,sans-serif;margin:0 auto 0 14px;-webkit-app-region:drag;flex:1}
+.edh .ttl small{color:var(--mu);font:500 12px Inter;margin-left:10px}
+.edb{display:flex;align-items:center;gap:7px;background:none;border:0;color:var(--mu);border-radius:9px;padding:0 10px;height:32px;font:500 13px Inter;cursor:pointer;transition:.15s}
+.edb:hover:not(:disabled){background:#ffffff10;color:#fff}.edb:disabled{opacity:.3;cursor:default}
+.edb svg{width:16px;height:16px}
+.edb.bk{background:#ffffff0d;color:var(--tx);padding:0 14px}
+.edsep{width:1px;height:18px;background:var(--ln);margin:0 4px}
+.edm{flex:1;display:flex;min-height:0}
+.edl{width:204px;flex:none;border-right:1px solid var(--ln);display:flex;flex-direction:column;padding:14px 10px;min-height:0}
+.edr{width:252px;flex:none;border-left:1px solid var(--ln);overflow:auto;padding:16px}
+.edc{flex:1;min-width:0;display:flex;flex-direction:column}
+#edCv{flex:1;min-height:0;min-width:0;overflow:hidden;display:grid;place-items:center;position:relative;touch-action:none;user-select:none;background:#08080a}
+#edCv svg{position:absolute;display:block}#edCv svg.gb{border-radius:4px;background:#0c0c0f;box-shadow:0 0 0 1px var(--ln)}#edCv svg.gt{pointer-events:none}
+.adsBox{height:136px;border-radius:12px;background:#0c0c0f;display:grid;place-items:center;overflow:hidden;margin:8px 0}.adsIn{line-height:0;will-change:transform,opacity}
+.capt{position:absolute;left:14px;bottom:10px;font-size:11px;color:#5d5d68;pointer-events:none}
+.ph{display:flex;align-items:center;gap:8px;font:600 13px Outfit,Inter,sans-serif;padding:0 6px 10px}
+.ph em{font-style:normal;font:500 11px Inter;background:#ffffff12;border-radius:6px;padding:1px 7px;color:var(--mu)}
+#edLayers{flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px;min-height:0}
+.lr{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 6px;border-radius:11px;border:1px solid transparent;cursor:pointer;transition:.15s;flex:none}
+.lr:hover{background:#ffffff08}
+.lr.on{background:#ffffff0f;border-color:#ffffff22}
+.lr .th{width:34px;height:34px;border-radius:8px;background:#0c0c0f;overflow:hidden;flex:none}
+.lr .ln{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr.off .ln,.lr.off .th{opacity:.4}
+.eyb{background:none;border:0;color:var(--mu);cursor:pointer;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;flex:none}
+.eyb:hover{color:#fff;background:#ffffff10}.eyb svg{width:15px;height:15px}
+.ladd{margin-top:10px;background:none;border:1px dashed #2a2a32;color:var(--mu);border-radius:11px;padding:10px;font:500 12.5px Inter;cursor:pointer;transition:.15s}
+.ladd:hover{color:#fff;border-color:#ffffff40}
+.tb{flex:none;display:flex;justify-content:center;align-items:center;gap:2px;padding:8px 10px;border-top:1px solid var(--ln);background:var(--bg)}
+.tbb{display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;padding:7px 0 6px;border-radius:11px;border:0;background:none;color:var(--mu);font:500 10.5px Inter;cursor:pointer;transition:.15s}
+.tbb svg{width:20px;height:20px}
+.tbb:hover{color:#fff;background:#ffffff0a}
+.tbb.on{background:#ffffff14;color:#fff}.tbb.on svg{color:var(--acc)}
+.tsep{width:1px;height:30px;background:var(--ln);margin:0 8px}
+.sec{font:600 11px Inter;letter-spacing:.9px;text-transform:uppercase;color:#6a6a75;margin:18px 0 4px}
+.sec:first-child{margin-top:0}
+#edProps .ctl{padding:8px 0}
+#edProps .hint{font-size:12.5px;line-height:1.6;color:var(--mu);margin:8px 0 14px}
+.nin{margin:0 0 4px!important;font-weight:600}
+.pbt{width:100%;margin-top:8px}
+.ordr{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+#cm,#nm{align-items:center}
+#cm .box,#nm .box{max-width:380px;padding:24px;animation:pg .25s both}
+#cm h3,#nm h3{margin:0 0 8px;font:600 19px Outfit,Inter,sans-serif}
+#cm p,#nm p{margin:0 0 18px;color:#b8b8c2;line-height:1.55;font-size:13px}
+#cm .row,#nm .row{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+#nm input{margin:0}
+#nme{color:#ff7b7b;font-size:12px;min-height:16px;margin:6px 0 10px}
+#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,20px);background:#15151a;border:1px solid #2a2a32;border-radius:12px;padding:10px 18px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:200;box-shadow:0 10px 30px #000a}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.lr.mv{cursor:grab}.lr.drag{opacity:.45}.lr.ti{box-shadow:0 -2px 0 var(--acc)}.lr.tb{box-shadow:0 2px 0 var(--acc)}
+
+/* Keybinds */
+#keybinds .kbw{max-width:640px}
+.ksec{font:600 11px Inter;letter-spacing:.9px;text-transform:uppercase;color:#6a6a75;margin:0 0 6px}
+.kbr{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--ln);animation:pg .3s both}
+.kbr .kk{width:128px;margin:0;flex:none}
+.kbr .ka{color:var(--mu)}
+.kbr .ksw{flex:1;min-width:0;display:flex}
+.kpv{width:40px;height:40px;border-radius:10px;background:#0c0c0f;overflow:hidden;flex:none}
+.ksel{flex:1;min-width:0;width:100%;background:#0e0e11;border:1px solid var(--ln);color:var(--tx);border-radius:10px;padding:9px 10px;font:13px Inter;outline:0;cursor:pointer}
+.ksel:focus{border-color:#ffffff40}.ksel option{background:#0e0e11}
+.kst{font-size:11.5px;color:#ff7b7b;white-space:nowrap}
+.kar{display:flex;align-items:center;gap:12px}.kar .ksel{flex:1}
+#kbAdd{margin-top:14px}
+.knote{font-size:11.5px;color:#5d5d68;line-height:1.55;margin-top:10px;max-width:560px}.knote.warn{color:#d9a35f}
+/* zoom edytora */
+.capt{line-height:1.6}
+.zc{position:absolute;right:14px;bottom:10px;display:flex;gap:4px;align-items:center;z-index:2}
+.zc button{background:#ffffff0d;border:0;color:var(--tx);border-radius:8px;height:26px;min-width:26px;padding:0 8px;font:600 12px Inter;cursor:pointer;transition:.15s}
+.zc button:hover{background:#ffffff1c}
+.zc span{min-width:44px;text-align:center;font:500 11.5px Inter;color:var(--mu);font-variant-numeric:tabular-nums}
+
+/* ===== Przewijanie: ciemny, cienki pasek w kolorze akcentu ===== */
+*::-webkit-scrollbar{width:12px;height:12px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background-color:#ffffff17;border:3px solid transparent;border-radius:12px;background-clip:padding-box;min-height:44px;transition:background-color .2s}
+*::-webkit-scrollbar-thumb:hover{background-color:color-mix(in srgb,var(--acc) 55%,transparent)}
+*::-webkit-scrollbar-thumb:active{background-color:var(--acc)}
+*::-webkit-scrollbar-corner{background:transparent}
+
+/* ===== Układ: dopasowanie do rozmiaru okna (także po maksymalizacji) ===== */
+aside{width:clamp(216px,15vw,264px);flex:none}
+main{margin-top:36px;padding:10px clamp(28px,3.4vw,72px) 36px;min-width:0}
+.page{width:100%;max-width:1560px;margin:0 auto}
+.sub{margin-bottom:clamp(22px,2.4vw,34px)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(clamp(250px,18vw,340px),1fr));gap:clamp(16px,1.6vw,26px)}
+.card .im{height:clamp(150px,11vw,230px)}
+.cx{grid-template-columns:clamp(300px,31%,520px) minmax(0,1fr);gap:clamp(28px,3.4vw,64px);max-width:none;width:100%}
+.left{min-width:0;top:6px}
+.prev svg{width:100%;height:100%;display:block}
+.psv{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-bottom:20px}
+.pcap{flex:1;min-width:140px;margin:0}
+.pbtns{width:min(100%,320px)}
+.phelp{flex-basis:100%;margin:0}
+#ctrls{column-width:320px;column-gap:clamp(16px,2vw,32px)}
+#ctrls .grp,#ctrls .grp+.grp{margin:0 0 14px;padding:6px 18px;border:1px solid var(--ln);border-radius:16px;background:#ffffff04;break-inside:avoid}
+.plist2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:14px;max-width:none}
+.prow2,.prow2:last-child{padding:14px;border:1px solid var(--ln);border-radius:16px;background:#ffffff04;transition:border-color .15s}
+.prow2:hover{border-color:#ffffff26}
+.plist2 .pempty{grid-column:1/-1}
+.phead{display:flex;align-items:center;gap:14px;margin:-12px 0 18px}
+.pcount{color:var(--mu);font-size:12.5px;flex:1}
+#keybinds .kbw{max-width:none}
+#kbList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));column-gap:clamp(20px,3vw,48px)}
+#kbList .pempty{grid-column:1/-1}
+.edl{width:clamp(204px,15vw,300px)}
+.edr{width:clamp(252px,18vw,340px)}
+@media (max-width:980px){.cx{grid-template-columns:240px minmax(0,1fr);gap:26px}}
+
+/* ===== Ustawienia i licencja ===== */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px;align-items:start}
+.sgrid .panel{max-width:none;padding:22px}
+.ptitle{font:600 16px Outfit,Inter,sans-serif;margin:0 0 14px;display:flex;align-items:center}
+.lstat{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--ln);background:#ffffff06;margin-bottom:18px}
+.lstat .dotl{width:10px;height:10px;border-radius:50%;background:#4a4a54;flex:none}
+.lstat b{display:block;font:600 15px Outfit,Inter,sans-serif}
+.lstat small{display:block;color:var(--mu);font-size:12px;margin-top:2px;line-height:1.45}
+.lstat.on{border-color:color-mix(in srgb,var(--acc) 45%,transparent);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.lstat.on .dotl{background:var(--acc);box-shadow:0 0 10px var(--acc)}
+#lk{margin:6px 0 12px;font:12px ui-monospace,Consolas,monospace}
+.lh{display:flex;align-items:center;gap:16px;margin:24px 0 4px;font:600 11px Inter;letter-spacing:.9px;text-transform:uppercase;color:#6a6a75}
+.lh span{flex:1}
+.lh .lnk{padding:0;font-size:12px;text-transform:none;letter-spacing:0}
+.lh .lnk.d:hover{color:#ff7b7b}
+.lrow{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--ln);animation:pg .3s both}
+.lrow:last-child{border:0}
+.linf{flex:1;min-width:0}
+.lnm{display:flex;align-items:center;gap:8px;font:600 14px Outfit,Inter,sans-serif}
+.lsub{color:var(--mu);font-size:11.5px;margin-top:3px;line-height:1.5}
+.lrow.off .lnm span{opacity:.5}
+.chip{font:600 10.5px Inter;font-style:normal;border-radius:6px;padding:2px 7px;flex:none}
+.chip.ok{background:#28c8401f;color:#5be37a}.chip.warn{background:#ffbd2e1f;color:#ffd166}.chip.ex{background:#ff5f571f;color:#ff7b7b}
+.pf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.pf li{display:flex;gap:12px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--mu)}
+.pf li svg{flex:none;width:16px;height:16px;margin-top:2px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pf b{display:block;color:var(--tx);font-weight:600;font-size:13.5px}
+
+/* ===== Znaczniki Premium ===== */
+.lk{display:inline-block;width:16px;height:16px;margin-left:8px;vertical-align:-3px;flex:none;font-style:normal;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237cc8ff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.2 3.5h11.6l3.7 5.3L12 21 2.5 8.8z'/%3E%3Cpath d='M2.5 8.8h19M9.2 3.5L7.6 8.8 12 21M14.8 3.5l1.6 5.3L12 21'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.95}
+body.prem .proOnly{display:none!important}
+.ubar{height:6px;border-radius:99px;background:#ffffff10;overflow:hidden;margin:-4px 0 16px;display:none}
+.ubar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#fff,#9ad8ff);transition:width .3s}
+#pbadge{display:none;align-items:center;gap:11px;margin:0 2px 10px;padding:9px 12px;border-radius:12px;border:1px solid #9ad8ff30;background:transparent}
+#pbadge i{width:20px;height:20px;margin:0;vertical-align:0}
+#pbadge b{display:block;font:600 13px Outfit,Inter,sans-serif;letter-spacing:.6px;background:linear-gradient(90deg,#fff,#9ad8ff);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
+#pbadge small{display:block;color:var(--mu);font-size:11px;margin-top:1px}
+body.prem #pbadge{display:flex}
+.ctl.locked{opacity:.5;cursor:pointer}
+.ctl.locked *{pointer-events:none}
+.edopen .lk{margin-left:2px}
+#md{white-space:pre-line}
+</style></head><body>
+<div id="drag"></div>
+<div id="app">
+<aside>
+ <div id="pill"></div>
+ <div class="logo"><svg viewBox="0 0 200 70">
+  <defs><linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c9ecff"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#c5cbd3"/><stop offset=".55" stop-color="#7f8790"/><stop offset="1" stop-color="#dfe3e8"/></linearGradient><linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="110" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#a9dcff"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#a9dcff"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="110 0" dur="3.2s" repeatCount="indefinite"/></linearGradient></defs>
+  <g id="behind"></g>
+  <text id="lt" x="100" y="48" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="800" font-size="38" letter-spacing="3" fill="url(#shine)">ICEE</text>
+  <g id="front"></g><g transform="translate(26 20)"><path class="sp" style="animation-delay:0s" d="M0-5L1.2-1.2L5 0L1.2 1.2L0 5L-1.2 1.2L-5 0L-1.2-1.2Z" fill="#fff"/></g><g transform="translate(176 52)"><path class="sp" style="animation-delay:0.9s" d="M0-5L1.2-1.2L5 0L1.2 1.2L0 5L-1.2 1.2L-5 0L-1.2-1.2Z" fill="#fff"/></g><g transform="translate(104 14)"><path class="sp" style="animation-delay:1.7s" d="M0-5L1.2-1.2L5 0L1.2 1.2L0 5L-1.2 1.2L-5 0L-1.2-1.2Z" fill="#fff"/></g><g transform="translate(60 58)"><path class="sp" style="animation-delay:2.2s" d="M0-5L1.2-1.2L5 0L1.2 1.2L0 5L-1.2 1.2L-5 0L-1.2-1.2Z" fill="#fff"/></g></svg></div>
+ <nav>
+  <button class="tab on" data-p="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span class="l">Home</span></button>
+  <button class="tab" data-p="crosshair"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span class="l">Crosshair</span></button>
+  <button class="tab" data-p="profiles"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg><span class="l">Profiles</span></button>
+  <button class="tab" data-p="keybinds"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7.5 14h9"/></svg><span class="l">Keybinds</span></button>
+   <button class="tab" data-p="license"><svg viewBox="0 0 24 24"><path d="M6.2 3.5h11.6l3.7 5.3L12 21 2.5 8.8z"/><path d="M2.5 8.8h19M9.2 3.5L7.6 8.8 12 21M14.8 3.5l1.6 5.3L12 21"/></svg><span class="l">License</span></button>
+ </nav>
+ <div class="bot"><div id="pbadge"><i class="lk"></i><div><b>Premium</b><small>licencja aktywna</small></div></div><button class="dcb" id="discord" type="button" title="Dołącz do naszego Discorda"><svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span class="l">Discord</span></button><button class="tab" data-p="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span class="l">Ustawienia</span></button></div>
+</aside>
+<main>
+ <section class="page on" id="home">
+  <h2>Nowości</h2><p class="sub">Najnowsze zmiany i aktualizacje</p>
+  <div class="grid" id="news"></div>
+ </section>
+
+ <section class="page" id="crosshair">
+  <h2>Celownik</h2><p class="sub">Stwórz swój własny celownik</p>
+  <div class="cx">
+   <div class="left"><div class="prev" id="prev"></div>
+    <button class="btn g edopen" id="edOpen"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5a2.1 2.1 0 013 3L8 19l-4 1z"/></svg>Edytor zaawansowany<i class="lk proOnly" title="Funkcja Premium"></i></button>
+    <div class="sw"><span>Pokaż na ekranie</span><div class="tg" id="tg"></div></div>
+    <div class="sw" style="margin-top:22px"><span>Skrót klawiszowy</span><div class="tg" id="hkOn"></div></div>
+    <button class="keybtn" id="hkBtn">F8</button>
+    <div class="key" id="hkMsg">Kliknij i naciśnij nowy skrót</div></div>
+   <div class="ctrls">
+    <div class="psv"><div class="pcap" id="pcap"></div><div class="pbtns"><button class="btn sm g" id="bnew" title="Zacznij od czystego celownika">Nowy</button><button class="btn sm g" id="bsave" title="Zapisz obecny celownik jako nowy profil">Zapisz</button><button class="btn sm" id="bover">Nadpisz</button></div><div class="phelp"><b>Nowy</b>: czysty celownik · <b>Zapisz</b>: jako nowy profil · <b>Nadpisz</b>: aktualizuje aktywny profil</div></div>
+    <div id="ctrls"></div>
+   </div>
+  </div>
+ </section>
+
+<section class="page" id="profiles">
+  <h2>Profile</h2><p class="sub">Twoje zapisane celowniki</p>
+  <div class="phead"><span class="pcount" id="pCount"></span><button class="btn sm g" id="pImp" title="Wklej kod profilu ze schowka">Importuj kod<i class="lk proOnly" title="Funkcja Premium"></i></button></div>
+  <div class="plist2" id="pgrid"></div>
+ </section>
+
+ <section class="page" id="keybinds">
+  <h2>Keybinds</h2><p class="sub">Skróty klawiszowe do przełączania celowników</p>
+  <div class="kbw">
+   <div class="ksec">Skróty profili</div>
+   <div id="kbList"></div>
+   <button class="btn g sm" id="kbAdd">+ Dodaj skrót</button>
+  </div>
+ </section>
+
+ <section class="page" id="license">
+  <h2>Licencja</h2><p class="sub">Klucz i funkcje Premium</p>
+  <div class="sgrid">
+   <div class="panel" id="licPanel">
+    <div class="ptitle">Licencja</div>
+    <div class="lstat" id="lstat"><span class="dotl"></span><div><b id="lsT"></b><small id="lsS"></small></div></div>
+    <div class="lbl">Klucz licencyjny</div>
+    <textarea id="lk" rows="3" placeholder="Wklej klucz ICEE-..."></textarea>
+    <button class="btn" id="lAct">Aktywuj klucz</button>
+    <div class="lh"><span>Twoje licencje</span><button class="lnk" id="lClr">Usuń wygasłe</button><button class="lnk d" id="lAll">Usuń wszystkie</button></div>
+    <div id="lList"></div>
+    <div class="phelp" style="margin-top:12px">Licencje nie sumują się: Premium działa do daty wygaśnięcia najdłuższej z nich. Każdy klucz można aktywować tylko raz.</div>
+   </div>
+   <div class="panel">
+    <div class="ptitle">Co daje Premium</div>
+    <ul class="pf">
+     <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Edytor zaawansowany</b>Warstwy, rysowanie piksel po pikselu, obrazy, kształty i tekst</div></li>
+     <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Animacja celowania (ADS)</b>Celownik zmienia wygląd po przytrzymaniu przycisku myszy</div></li>
+     <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Poświata i animacje</b>Pulsacja, obrót, mruganie i tęcza</div></li>
+     <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Bez limitu profili</b>Wersja darmowa: do 3 profili</div></li>
+     <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Bez limitu skrótów</b>Wersja darmowa: do 2 skrótów profili</div></li>
+     <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Eksport i import profili</b>Udostępniaj celowniki kodem ze schowka</div></li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <section class="page" id="settings">
+  <h2>Ustawienia</h2><p class="sub">Wygląd i aktualizacje</p>
+  <div class="sgrid">
+   <div class="panel">
+    <div class="ptitle">Wygląd</div>
+    <div class="lbl">Kolor akcentu</div>
+    <div class="cpick" id="cols" style="margin:10px 0 6px"></div>
+   </div>
+   <div class="panel" id="langPanel">
+    <div class="ptitle">Język</div>
+    <div class="langs" id="langs" data-noi18n></div>
+   </div>
+   <div class="panel" id="updPanel">
+    <div class="ptitle">Aktualizacje</div>
+    <div class="lstat" id="ustat"><span class="dotl"></span><div><b id="uT">Wersja</b><small id="uS"></small></div></div>
+    <div class="ubar" id="uBar"><i id="uFill"></i></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn g" id="uChk">Sprawdź aktualizacje</button><button class="btn" id="uInst" style="display:none">Zainstaluj i uruchom ponownie</button></div>
+    <div class="phelp" style="margin-top:12px">Aplikacja sama sprawdza aktualizacje, pobiera je w tle i instaluje przy zamknięciu lub po kliknięciu przycisku.</div>
+   </div>
+  </div>
+ </section>
+</main></div>
+<div id="ed">
+ <div class="edh">
+  <button class="edb bk" id="edBack"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Wróć</button>
+  <div class="ttl">Edytor zaawansowany<small id="edHint"></small></div>
+  <button class="edb" id="edUndo" title="Cofnij (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg></button>
+  <button class="edb" id="edRedo" title="Ponów (Ctrl+Y)"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3"/></svg></button>
+  <div class="edsep"></div>
+  <button class="edb" id="edDup" title="Duplikuj warstwę"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button>
+  <button class="edb" id="edDel" title="Usuń warstwę (Delete)"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+ </div>
+ <div class="edm">
+  <aside class="edl"><div class="ph">Warstwy</div><div id="edLayers"></div><button class="ladd" id="edAdd">+ Nowa warstwa rysunku</button></aside>
+  <div class="edc"><div id="edCv"><div class="capt"><span id="edCap"></span><br><span style="opacity:.75">Scroll: zoom · Spacja / środkowy przycisk: przesuwanie · 0: reset</span></div>
+   <div class="zc"><button data-z="-" title="Oddal">−</button><span id="zv">100%</span><button data-z="+" title="Przybliż">+</button><button data-z="0" title="Resetuj widok (0)">Reset</button></div></div><div class="tb" id="edTb"></div></div>
+  <aside class="edr" id="edProps"></aside>
+ </div>
+ <input type="file" id="edFile" accept="image/*" style="display:none">
+</div>
+<div class="modal" id="cm"><div class="box"><h3 id="cmt"></h3><p id="cmp"></p><div class="row"><button class="btn g" id="cmn">Anuluj</button><button class="btn dng" id="cmy">Usuń</button></div></div></div>
+<div class="modal" id="nm"><div class="box"><h3 id="nmt"></h3><p id="nmp"></p><input type="text" id="nmi" maxlength="24"><div id="nme"></div><div class="row"><button class="btn g" id="nmn">Anuluj</button><button class="btn" id="nmy">Zapisz</button></div></div></div>
+<div id="toast"></div>
+<div class="modal" id="modal"><div class="box"><div class="im" id="mi"></div><div class="c"><h3 id="mt"></h3><p id="md"></p><button class="btn g" id="mc">Zamknij</button></div></div></div>
+
+<!-- przyciski okna muszą być ostatnie w DOM: Electron liczy strefy drag/no-drag wg kolejności w drzewie, a nie z-index -->
+<div id="wc">
+ <button class="wb y" data-a="min" title="Minimalizuj"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+ <button class="wb g" data-a="max" title="Maksymalizuj"><svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1.6"/></svg></button>
+ <button class="wb r" data-a="close" title="Zamknij"><svg viewBox="0 0 12 12"><path d="M2.2 2.2l7.6 7.6M9.8 2.2l-7.6 7.6"/></svg></button>
+</div>
+<script src="scene.js"></script>
+<script src="i18n.js"></script>
+<script>
+const PUBKEY={"kty":"EC","x":"NouRsQ2tWEBKDyFfZUgw80aOFc0z04dzVL-hkHcntLU","y":"sYTOEGgN0iNDViwqa2nfz44AEp8xcVXNJLz9OZ5SEAA","crv":"P-256"};
+const KA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function b32dec(s){s=s.toUpperCase().replace(/^\s*ICEE[-\s]*/,'').replace(/[\s-]/g,'');let bits=0,val=0;const o=[];for(const ch of s){const i=KA.indexOf(ch);if(i<0)return null;val=((val<<5)|i)&0xFFFF;bits+=5;if(bits>=8){o.push((val>>>(bits-8))&255);bits-=8}}return new Uint8Array(o)}
+async function checkKey(k){
+ const u=b32dec(k||'');if(!u||u.length!==77)return {ok:false,bad:true,why:'Nieprawidłowy format klucza'};
+ const pl=u.slice(0,13),sig=u.slice(13);
+ try{const pub=await crypto.subtle.importKey('jwk',PUBKEY,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+  if(!(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,sig,pl)))return {ok:false,bad:true,why:'Klucz jest nieprawidłowy'}}catch(e){return {ok:false,why:'Nie można sprawdzić klucza'}}
+ const exp=new DataView(pl.buffer).getUint32(9);
+ return {ok:true,exp,expired:exp<=Date.now()/1000,id:[...pl.slice(1,9)].map(x=>x.toString(16).padStart(2,'0')).join('')}}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const bridge=window.api||{appInfo(){return Promise.resolve({ver:'dev',packaged:false,upd:{s:'dev'}})},updCheck(){},updInstall(){},onUpd(){},cx(){},overlay(){},onOverlayState(){},win(){},hotkey(){return Promise.resolve(true)},keys(){return Promise.resolve({free:[]})},bindTest(){},typing(){},openLink(u){window.open(u,'_blank')},hookOk(){return Promise.resolve(true)}};
+
+/* Potwierdzenie i powiadomienia */
+function ask(title,text,ok,danger=true){return new Promise(res=>{
+ $('#cmt').textContent=title;$('#cmp').textContent=text;const y=$('#cmy');y.textContent=ok;y.className='btn'+(danger?' dng':'');
+ const m=$('#cm');m.style.display='flex';
+ const done=v=>{m.style.display='none';y.onclick=$('#cmn').onclick=m.onclick=null;removeEventListener('keydown',kd,true);res(v)};
+ const kd=e=>{if(e.key==='Escape'){e.stopPropagation();done(false)}else if(e.key==='Enter'){e.stopPropagation();done(true)}};
+ addEventListener('keydown',kd,true);
+ y.onclick=()=>done(true);$('#cmn').onclick=()=>done(false);m.onclick=e=>{if(e.target===m)done(false)};y.focus()})}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2200)}
+
+/* Logo: srebrny łańcuch oplatający litery (przód/tył naprzemiennie) */
+document.fonts.ready.then(()=>{
+ const t=$('#lt'),n=t.getNumberOfChars(),ex=[];
+ for(let i=0;i<n;i++){const e=t.getExtentOfChar(i);ex.push([e.x,e.x+e.width])}
+ const x0=ex[0][0]-10,x1=ex[n-1][1]+10,cy=34,A=11,w=x1-x0;
+ const Y=x=>cy+A*Math.sin((x-x0)/w*Math.PI*4+0.6)+Math.pow((x-(x0+x1)/2)/(w/2),2)*6;
+ let b='',f='';const N=Math.round(w/7.4);
+ for(let i=0;i<=N;i++){const x=x0+i*w/N,y=Y(x),a=Math.atan2(Y(x+1)-Y(x-1),2)*180/Math.PI;
+  const li=ex.findIndex(e=>x>=e[0]-1&&x<=e[1]+1),back=li>=0&&li%2===1;
+  const g=i%2===0
+   ?`<g class="lk" style="animation-delay:${i*40}ms" transform="translate(${x} ${y}) rotate(${a})"><rect x="-7.5" y="-3.7" width="15" height="7.4" rx="3.7" fill="none" stroke="#3d4349" stroke-width="3.3"/><rect x="-7.5" y="-3.7" width="15" height="7.4" rx="3.7" fill="none" stroke="url(#gold)" stroke-width="1.9"/></g>`
+   :`<g class="lk" style="animation-delay:${i*40}ms" transform="translate(${x} ${y}) rotate(${a})"><rect x="-5.6" y="-1.5" width="11.2" height="3" rx="1.5" fill="url(#gold)" stroke="#3d4349" stroke-width=".9"/></g>`;
+  if(back)b+=g;else f+=g}
+ $('#behind').innerHTML=b;$('#front').innerHTML=f;
+});
+
+/* Zakładki */
+const pill=$('#pill');
+function movePill(t){if(!t)return;const a=$('aside').getBoundingClientRect(),r=t.getBoundingClientRect();pill.style.transform=`translate(${r.left-a.left}px,${r.top-a.top}px)`;pill.style.width=r.width+'px';pill.style.height=r.height+'px';pill.style.opacity=1}
+function go(t){$$('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');$$('.page').forEach(p=>p.classList.toggle('on',p.id===t.dataset.p));movePill(t)}
+$$('.wb').forEach(b=>b.onclick=()=>bridge.win(b.dataset.a));
+$('#drag').ondblclick=()=>bridge.win('max');
+$$('.tab').forEach(t=>t.addEventListener('click',e=>{const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;t.appendChild(s);setTimeout(()=>s.remove(),600);go(t)}));
+addEventListener('resize',()=>movePill($('.tab.on')));
+requestAnimationFrame(()=>movePill($('.tab.on')));document.fonts.ready.then(()=>movePill($('.tab.on')));
+
+/* Akcent */
+function colorPicker(host,palette,get,set){
+ host.innerHTML='<button class="cdot" type="button"></button><div class="cpop"><div class="cgrid"></div><label class="chex">Własny kolor<input type="color"></label></div>';
+ const btn=host.querySelector('.cdot'),pop=host.querySelector('.cpop'),g=host.querySelector('.cgrid'),pk=host.querySelector('input');
+ const paint=()=>{btn.style.background=get();pk.value=get();[...g.children].forEach(x=>x.classList.toggle('on',x.dataset.c===get()))};
+ palette.forEach(c=>{const x=document.createElement('div');x.className='dot';x.dataset.c=c;x.style.background=c;x.onclick=()=>{set(c);paint()};g.appendChild(x)});
+ pk.oninput=()=>{set(pk.value);paint()};
+ btn.onclick=e=>{e.stopPropagation();$$('.cpop.open').forEach(p=>p!==pop&&p.classList.remove('open'));pop.classList.toggle('open')};
+ pop.onclick=e=>e.stopPropagation();
+ paint();return paint}
+document.addEventListener('click',()=>$$('.cpop.open').forEach(p=>p.classList.remove('open')));
+const accs=['#9ad8ff','#c4a6ff','#7dffb2','#ff9ac1','#ffd166','#ffffff','#ff6b6b','#5eead4','#fb923c','#a3e635'];
+function setAcc(c){document.documentElement.style.setProperty('--acc',c);st.set('acc',c)}
+setAcc(st.get('acc',accs[0]));
+colorPicker($('#cols'),accs,()=>st.get('acc',accs[0]),setAcc);
+
+/* Źródło nowości: pusty SERVER = tryb lokalny, adres = wspólny serwer dla wszystkich */
+const SERVER='';           // np. 'https://twoj-serwer.onrender.com'
+/* Ogłoszenia z Keygena: wklej adres pliku news.json (np. GitHub raw). Plik jest podpisany Twoim kluczem, więc nikt inny go nie podmieni */
+const NEWS_URL='';         // np. 'https://raw.githubusercontent.com/TWOJ-LOGIN/icee-news/main/news.json'
+const b64u=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function fetchFeed(){
+ const r=await fetch(NEWS_URL,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+ const pub=await crypto.subtle.importKey('jwk',PUBKEY,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ if(!(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,b64u(j.s),new TextEncoder().encode(j.p))))throw 0;
+ const okI=i=>/^(linear-gradient\([^;"'<>]*\)|data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+)$/.test(i);
+ return (JSON.parse(j.p).items||[]).filter(n=>n&&typeof n.t==='string'&&typeof n.d==='string'&&okI(n.i))}
+const gr=['linear-gradient(135deg,#0b2540,#9ad8ff)','linear-gradient(135deg,#2a1647,#c4a6ff)'];
+const defNews=[{id:1,t:'Witaj w ICEE',d:'Ustaw własny celownik, zapisuj profile i przełączaj je skrótami klawiszowymi.',i:gr[0]},{id:2,t:'ICEE Premium',d:'Edytor zaawansowany z warstwami, animacja celowania (ADS), poświata i animacje, bez limitu profili i skrótów oraz eksport profili. Klucz aktywujesz w zakładce License.',i:gr[1]}];
+/* ===== Licencja Premium ===== */
+const S={async list(){if(NEWS_URL){try{const it=await fetchFeed();st.set('newsFeed',it);return it.length?it:defNews}catch(e){const c=st.get('newsFeed',null);if(c)return c.length?c:defNews}}
+ if(SERVER){const r=await fetch(SERVER+'/api/news');return r.json()}return st.get('news',defNews)}};
+const FREE={prof:3,kb:2},FOREVER=4294967295;
+try{localStorage.removeItem('pw')}catch(e){}
+let lics=st.get('lics',[]);if(!Array.isArray(lics))lics=[];
+lics=lics.filter(l=>l&&typeof l.k==='string'&&typeof l.id==='string'&&Number.isFinite(l.exp));
+const saveLics=()=>st.set('lics',lics);
+const nowS=()=>Math.floor(Date.now()/1000);
+const licMax=()=>lics.reduce((m,l)=>Math.max(m,l.exp),0);
+const isPrem=()=>licMax()>nowS();
+let premState=isPrem();document.body.classList.toggle('prem',premState);
+const fmtDate=t=>t>=FOREVER?'bezterminowo':new Date(t*1000).toLocaleString(I18N.locale(),{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+function fmtLeft(t){if(t>=FOREVER)return 'bez limitu';const d=t-nowS();if(d<=0)return 'wygasła';const D=Math.floor(d/86400),h=Math.floor(d%86400/3600),m=Math.floor(d%3600/60);
+ return D>=2?D+' dni':D===1?'1 dzień '+h+' godz.':h>0?h+' godz. '+m+' min':Math.max(1,m)+' min'}
+const licName=l=>'Licencja '+l.id.slice(0,8).toUpperCase();
+function renderLic(){
+ const p=isPrem(),mx=licMax();
+ $('#lstat').classList.toggle('on',p);
+ $('#lsT').textContent=p?'Premium aktywne':'Wersja darmowa';
+ $('#lsS').textContent=p?(mx>=FOREVER?'Licencja bezterminowa':'Wygasa '+fmtDate(mx)+' · zostało '+fmtLeft(mx)):(lics.length?'Ostatnia licencja wygasła '+fmtDate(mx):'Wklej klucz, aby odblokować funkcje Premium');
+ const L=$('#lList');L.innerHTML='';
+ if(!lics.length)L.innerHTML='<div class="pempty">Nie masz jeszcze żadnej licencji.</div>';
+ [...lics].sort((a,b)=>b.exp-a.exp).forEach(l=>{
+  const left=l.exp-nowS(),ch=l.exp>=FOREVER?['ok','Bezterminowa']:left<=0?['ex','Wygasła']:left<259200?['warn','Wygasa wkrótce']:['ok','Aktywna'];
+  const r=document.createElement('div');r.className='lrow'+(left<=0?' off':'');
+  r.innerHTML='<div class="linf"><div class="lnm"><span></span><em class="chip '+ch[0]+'">'+ch[1]+'</em></div><div class="lsub"></div></div><button class="ib d" title="Usuń licencję">'+ICO.del+'</button>';
+  r.querySelector('.lnm span').textContent=licName(l);
+  r.querySelector('.lsub').textContent=(l.at?'Aktywowana '+fmtDate(l.at)+' · ':'')+(l.exp>=FOREVER?'bez limitu czasu':left>0?'wygasa '+fmtDate(l.exp)+' ('+fmtLeft(l.exp)+')':'wygasła '+fmtDate(l.exp));
+  r.querySelector('.ib').onclick=async()=>{if(await ask('Usunąć licencję?',licName(l)+' zostanie usunięta, a jej klucza nie będzie można użyć ponownie.','Usuń')){lics=lics.filter(x=>x!==l);saveLics();refreshPrem();toast('Licencja usunięta')}};
+  L.appendChild(r)});
+ const ex=lics.some(l=>l.exp<=nowS());
+ $('#lClr').style.display=ex?'':'none';$('#lAll').style.display=lics.length?'':'none';
+}
+function refreshPrem(){
+ const p=isPrem();document.body.classList.toggle('prem',p);renderLic();
+ if(p===premState)return;premState=p;
+ if(!p&&ED.classList.contains('open')){closeEd();toast('Licencja wygasła. Edytor zaawansowany jest zablokowany')}
+ buildCtrls();upd();renderProf();syncKeys()}
+$('#lAct').onclick=async()=>{
+ const k=$('#lk').value.toUpperCase().replace(/\s+/g,'');if(!k)return;
+ const r=await checkKey(k);if(!r.ok)return toast(r.why);
+ if(r.expired)return toast('Ten klucz już wygasł. Wygeneruj nowy w ICEE Keygen.');
+ const used=st.get('used',[]);
+ if(lics.some(l=>l.id===r.id)||used.includes(r.id))return toast('Ten klucz został już użyty.');
+ lics.push({k,id:r.id,exp:r.exp,at:nowS()});used.push(r.id);st.set('used',used);saveLics();
+ $('#lk').value='';refreshPrem();toast('Licencja aktywowana')};
+$('#lClr').onclick=async()=>{if(await ask('Usunąć wygasłe licencje?','Wygasłe licencje zostaną usunięte z listy.','Usuń')){lics=lics.filter(l=>l.exp>nowS());saveLics();refreshPrem();toast('Usunięto wygasłe licencje')}};
+$('#lAll').onclick=async()=>{if(await ask('Usunąć wszystkie licencje?','Premium zostanie wyłączone. Użytych kluczy nie da się aktywować ponownie.','Usuń wszystkie')){lics=[];saveLics();refreshPrem();toast('Usunięto wszystkie licencje')}};
+/* przy starcie ponownie sprawdź podpisy zapisanych kluczy (poprawia też datę ważności) */
+async function verifyLics(){let ch=false;const ok=[];
+ for(const l of lics){const r=await checkKey(l.k);
+  if(r.ok&&r.id===l.id){if(r.exp!==l.exp){l.exp=r.exp;ch=true}ok.push(l)}else if(!r.ok&&!r.bad)ok.push(l);else ch=true}
+ if(ch){lics=ok;saveLics();refreshPrem()}}
+async function needPrem(what){
+ if(await ask('Funkcja Premium',(what||'Ta funkcja')+' wymaga aktywnej licencji Premium. Klucz aktywujesz w zakładce License.','Przejdź do licencji',false)){
+  go($('.tab[data-p=license]'));$('#licPanel').scrollIntoView({behavior:'smooth',block:'start'})}}
+setInterval(refreshPrem,15000);addEventListener('focus',refreshPrem);
+
+
+const DISCORD='https://discord.gg/raVXwKUNbS';
+$('#discord').onclick=()=>bridge.openLink(DISCORD);
+
+/* Nowości */
+let news=[];
+const bg=i=>i.startsWith('data:')?`url(${i})`:i;
+async function load(){try{news=await S.list();rn()}catch(e){news=defNews;rn()}}
+function rn(){const el=$('#news');el.innerHTML='';news.forEach(n=>{const c=document.createElement('div');c.className='card';
+ c.innerHTML=`<div class="im" style="background-image:${bg(n.i)}"></div><div class="t"></div>`;
+ c.querySelector('.t').textContent=n.t;
+ c.onclick=()=>{$('#mi').style.backgroundImage=bg(n.i);$('#mt').textContent=n.t;$('#md').textContent=n.d;$('#modal').style.display='flex'};
+ el.appendChild(c)})}
+$('#mc').onclick=()=>$('#modal').style.display='none';
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').style.display='none'};
+
+load();
+
+/* Język interfejsu */
+(()=>{const lg=$('#langs');
+ I18N.LANGS.forEach(l=>{const b=document.createElement('button');b.className='btn g sm';b.textContent=l.n;b.dataset.c=l.c;b.onclick=()=>I18N.set(l.c);lg.appendChild(b)});
+ const paint=()=>[...lg.children].forEach(b=>b.classList.toggle('on',b.dataset.c===I18N.lang));
+ paint();I18N.onChange(()=>{paint();renderLic()})})();
+
+/* Aktualizacje aplikacji */
+let appVer='',lastUpd='';
+function renderUpd(o){o=o||{s:'idle'};const s=o.s,busy=s==='checking'||s==='downloading';
+ const T={idle:'Sprawdź, czy jest nowsza wersja',checking:'Sprawdzanie…',none:'Masz najnowszą wersję',downloading:'Pobieranie wersji '+(o.v||'')+(o.p?' ('+o.p+'%)':'')+'…',ready:'Wersja '+(o.v||'')+' jest gotowa do instalacji',error:'Nie udało się sprawdzić aktualizacji. Spróbuj ponownie później',dev:'Aktualizacje działają w zainstalowanej aplikacji'}[s]||'';
+ $('#uT').textContent='ICEE '+(appVer||'');$('#uS').textContent=T;
+ $('#ustat').classList.toggle('on',s==='ready'||s==='none');
+ $('#uBar').style.display=s==='downloading'?'block':'none';$('#uFill').style.width=(o.p||0)+'%';
+ $('#uChk').disabled=busy||s==='ready'||s==='dev';$('#uChk').style.opacity=$('#uChk').disabled?.5:1;
+ $('#uInst').style.display=s==='ready'?'':'none';
+ if(s==='ready'&&lastUpd!=='ready')toast('Aktualizacja gotowa. Zainstaluj ją w Ustawieniach');
+ lastUpd=s}
+$('#uChk').onclick=()=>bridge.updCheck();
+$('#uInst').onclick=()=>bridge.updInstall();
+bridge.onUpd(renderUpd);
+bridge.appInfo().then(i=>{appVer=i.ver;renderUpd(i.upd)}).catch(()=>renderUpd({s:'dev'}));
+
+/* Celownik */
+const D=[
+ {k:'style',l:'Styl',t:'seg',o:['Krzyż','Litera T','Okrąg'],v:'Krzyż'},
+ {k:'color',l:'Kolor',t:'col',o:['#00ff88','#ffffff','#ff3b3b','#ffe14d','#00d5ff','#ff4de1','#a78bfa','#fb923c','#22d3ee','#000000'],v:'#00ff88'},
+ {g:1,k:'len',l:'Długość',min:1,max:40,v:8},{k:'th',l:'Grubość',min:1,max:10,v:2},{k:'gap',l:'Przerwa',min:0,max:30,v:4},{k:'dot',l:'Kropka',min:0,max:8,v:0},
+ {g:1,k:'ol',l:'Obrys',min:0,max:4,v:1},{k:'op',l:'Przezroczystość',min:10,max:100,v:100,u:'%'},
+ {g:1,k:'ox',l:'Przesunięcie X',min:-20,max:20,v:0},{k:'oy',l:'Przesunięcie Y',min:-20,max:20,v:0},{k:'sx',l:'Kompensacja rozciągnięcia',min:60,max:160,v:100,u:'%'},
+ {g:1,k:'glow',l:'Poświata',min:0,max:20,v:0},{k:'gc',l:'Kolor poświaty',t:'col',o:['#00ff88','#ffffff','#ff3b3b','#ffe14d','#00d5ff','#ff4de1','#a78bfa','#fb923c','#22d3ee','#000000'],v:''},
+ {g:1,k:'anim',l:'Animacja',t:'seg',o:['Brak','Pulsacja','Obrót','Mruganie','Tęcza'],v:'Brak'},{k:'spd',l:'Prędkość animacji',min:1,max:10,v:4}];
+const DEF=Object.fromEntries(D.filter(d=>d.k).map(d=>[d.k,d.v]));
+const C=Object.assign({},DEF,st.get('cx',{}));
+const emptyAdv=()=>({base:true,layers:[]});
+/* funkcje Premium: poświata, animacje, edytor zaawansowany (warstwy, ADS). Bez licencji nakładka i podgląd dostają wersję podstawową */
+const PREMK=['glow','gc','anim','spd'];
+const eff=(c,adv)=>isPrem()?{...c,adv}:{...c,glow:0,anim:'Brak',adv:emptyAdv()};
+let ADV=Object.assign(emptyAdv(),st.get('adv',{}));
+function upd(){const E=eff(C,ADV);$('#prev').innerHTML=Scene.svg(E,E.adv,'100%',100);st.set('cx',C);st.set('adv',ADV);bridge.cx(E);typeof pbar==='function'&&pbar()}
+const box=$('#ctrls');let gcPaint=null;
+function buildCtrls(){box.innerHTML='';let grp;
+D.forEach(d=>{if(d.g||!grp){grp=document.createElement('div');grp.className='grp';box.appendChild(grp)}
+ const r=document.createElement('div');r.className='ctl';
+ if(d.t==='seg'){r.innerHTML=`<div class="top"><span>${d.l}</span></div><div class="seg">${d.o.map(o=>`<button data-v="${o}">${o}</button>`).join('')}</div>`;
+  const bs=[...r.querySelectorAll('button')];const sel=()=>bs.forEach(b=>b.classList.toggle('on',b.dataset.v===C[d.k]));sel();
+  bs.forEach(b=>b.onclick=()=>{C[d.k]=b.dataset.v;sel();upd()})}
+ else if(d.t==='col'){r.innerHTML=`<div class="top" style="margin:0;align-items:center"><span>${d.l}</span><div class="cpick rt"></div></div>`;
+  const pn=colorPicker(r.querySelector('.cpick'),d.o,()=>C[d.k]||C.color,c=>{C[d.k]=c;upd();if(d.k==='color'&&gcPaint)gcPaint()});
+  if(d.k==='gc'){gcPaint=pn;const a=document.createElement('button');a.className='lnk';a.style.cssText='padding:0 10px 0 0;margin-left:auto;';a.textContent='auto';a.title='Poświata w kolorze celownika';
+   a.onclick=()=>{C.gc='';pn();upd()};r.querySelector('.cpick').before(a);const t=r.querySelector('.top');t.style.gap='4px';t.style.justifyContent='space-between'}}
+ else{r.innerHTML=`<div class="top"><span>${d.l}</span><output></output></div><input type="range" min="${d.min}" max="${d.max}">`;
+  const i=r.querySelector('input'),o=r.querySelector('output');
+  const sync=()=>{o.textContent=i.value+(d.u||'');i.style.setProperty('--p',(i.value-d.min)/(d.max-d.min)*100+'%')};
+  i.value=C[d.k];sync();i.oninput=()=>{C[d.k]=+i.value;sync();upd()}}
+ if(PREMK.includes(d.k)){const sp=r.querySelector('.top span');if(sp)sp.insertAdjacentHTML('beforeend','<i class="lk proOnly" title="Funkcja Premium"></i>');
+  if(!isPrem()){r.classList.add('locked');r.onclick=()=>needPrem('Poświata i animacje celownika')}}
+ grp.appendChild(r)})}
+buildCtrls();
+let on=false;const tg=$('#tg');
+function setOn(v){on=v;tg.classList.toggle('on',v)}
+tg.onclick=()=>{setOn(!on);bridge.overlay(on)};
+bridge.onOverlayState&&bridge.onOverlayState(setOn);
+
+/* Profile */
+let profiles=st.get('profiles',{}),curProf=st.get('curProf','');
+let KB=st.get('kb',{});KB={binds:Array.isArray(KB.binds)?KB.binds.filter(b=>b&&typeof b==='object'):[]};
+const saveKB=()=>st.set('kb',KB);
+if(curProf&&!profiles[curProf])curProf='';
+const clone=o=>JSON.parse(JSON.stringify(o));
+const snap=()=>({...C,adv:clone(ADV)});
+const same=(a,b)=>{const x={...DEF,...a},y={...DEF,...b};return Object.keys(DEF).every(k=>x[k]===y[k])&&JSON.stringify(a.adv||emptyAdv())===JSON.stringify(b.adv||emptyAdv())};
+const dirty=()=>!!curProf&&!same(snap(),profiles[curProf]);
+const persist=()=>{st.set('profiles',profiles);st.set('curProf',curProf);typeof syncKeys==='function'&&syncKeys()};
+const ICO={cp:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>',ed:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 00-4-4L4 16v4z"/></svg>',del:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'};
+
+function nameDlg(title,text,init,ok,except){return new Promise(res=>{
+ const m=$('#nm'),i=$('#nmi'),e=$('#nme');$('#nmt').textContent=title;$('#nmp').textContent=text;$('#nmy').textContent=ok;i.value=init||'';e.textContent='';m.style.display='flex';
+ const done=v=>{m.style.display='none';$('#nmy').onclick=$('#nmn').onclick=m.onclick=i.onkeydown=null;res(v)};
+ const go2=()=>{const n=i.value.trim();if(!n){e.textContent='Podaj nazwę profilu';return}
+  if(profiles[n]&&n!==except){e.textContent='Profil o takiej nazwie już istnieje';return}done(n)};
+ $('#nmy').onclick=go2;$('#nmn').onclick=()=>done(null);m.onclick=ev=>{if(ev.target===m)done(null)};
+ i.onkeydown=ev=>{ev.stopPropagation();if(ev.key==='Enter')go2();else if(ev.key==='Escape')done(null);else e.textContent=''};
+ setTimeout(()=>{i.focus();i.select()},30)})}
+
+function suggest(){let n=Object.keys(profiles).length+1,nm;do nm=I18N.tr('Profil',I18N.lang)+' '+n++;while(profiles[nm]);return nm}
+function loadProf(nm){const {adv,...p}=profiles[nm];Object.assign(C,DEF,p);ADV=Object.assign(emptyAdv(),clone(adv||{}));curProf=nm;persist();buildCtrls();upd();renderProf()}
+async function useProf(nm){
+ if(nm===curProf&&!dirty())return;
+ if(dirty()&&!(await ask('Odrzucić zmiany?','Profil „'+curProf+'” ma niezapisane zmiany. Jeśli przełączysz profil, zostaną utracone.','Odrzuć i przełącz')))return;
+ loadProf(nm);toast('Włączono profil „'+nm+'”')}
+async function saveNewProf(){
+ if(!isPrem()&&Object.keys(profiles).length>=FREE.prof)return needPrem('Więcej niż '+FREE.prof+' profile');
+ const nm=await nameDlg('Zapisz jako nowy profil','Obecny celownik zostanie zapisany jako osobny profil.',suggest(),'Zapisz');
+ if(!nm)return;profiles[nm]=snap();curProf=nm;persist();renderProf();toast('Zapisano profil „'+nm+'”')}
+function overwrite(){profiles[curProf]=snap();persist();renderProf();toast('Nadpisano profil „'+curProf+'”')}
+async function newCx(){
+ const edited=curProf?dirty():(!same(snap(),{...DEF,adv:emptyAdv()}));
+ if(edited&&!(await ask('Zacząć od nowa?','Obecny celownik ma niezapisane zmiany. Zostaną utracone.','Zacznij od nowa',false)))return;
+ Object.assign(C,DEF);ADV=emptyAdv();curProf='';persist();buildCtrls();upd();renderProf();toast('Nowy, czysty celownik')}
+/* Eksport / import profili (Premium): kod w schowku. Import jest czyszczony, bo kod pochodzi od innych osób */
+const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(t)));
+const isHex=v=>typeof v==='string'&&/^#[0-9a-fA-F]{3,8}$/.test(v);
+const nIn=(v,d,a,b)=>typeof v==='number'&&isFinite(v)?Math.max(a,Math.min(b,v)):d;
+function cleanLayer(l){
+ if(!l||typeof l!=='object'||!LN[l.type])return null;
+ const b={id:'l'+Math.random().toString(36).slice(2,9)+Date.now().toString(36),type:l.type,name:String(l.name||LN[l.type]).slice(0,24),x:nIn(l.x,0,-100,100),y:nIn(l.y,0,-100,100),s:nIn(l.s,1,.2,4),rot:nIn(l.rot,0,-180,180),op:nIn(l.op,100,5,100),vis:l.vis!==false};
+ const col=v=>isHex(v)?v:'#00ff88';
+ switch(l.type){
+  case 'pixel':{b.cs=nIn(l.cs,2,1,4);b.ctr=!!l.ctr;b.color=col(l.color);b.px={};let c=0;
+   if(l.px&&typeof l.px==='object')for(const k in l.px){if(++c>40000)break;if(/^-?\d{1,3},-?\d{1,3}$/.test(k)&&isHex(l.px[k]))b.px[k]=l.px[k]}break}
+  case 'image':{if(typeof l.src!=='string'||l.src.length>400000||!/^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(l.src))return null;
+   b.src=l.src;b.iw=nIn(l.iw,1,1,4096);b.ih=nIn(l.ih,1,1,4096);b.w=nIn(l.w,48,8,200);break}
+  case 'rect':b.w=nIn(l.w,30,2,200);b.h=nIn(l.h,30,2,200);b.color=col(l.color);b.filled=!!l.filled;b.sw=nIn(l.sw,2,1,12);break;
+  case 'circle':b.r=nIn(l.r,15,1,100);b.color=col(l.color);b.filled=!!l.filled;b.sw=nIn(l.sw,2,1,12);break;
+  case 'text':b.text=String(l.text||' ').slice(0,20);b.fs=nIn(l.fs,24,8,80);b.color=col(l.color);break}
+ return b}
+function cleanProf(o){
+ if(!o||typeof o!=='object')return null;
+ const out={};
+ for(const d of D){if(!d.k)continue;const v=o[d.k];if(v===undefined)continue;
+  if(d.t==='seg'){if(d.o.includes(v))out[d.k]=v}
+  else if(d.t==='col'){if((v===''&&d.k==='gc')||isHex(v))out[d.k]=v}
+  else if(typeof v==='number'&&isFinite(v))out[d.k]=Math.max(d.min,Math.min(d.max,v))}
+ const adv=emptyAdv(),a=o.adv;
+ if(a&&typeof a==='object'){adv.base=a.base!==false;
+  if(Array.isArray(a.layers))for(const l of a.layers.slice(0,40)){const c=cleanLayer(l);if(c)adv.layers.push(c)}
+  const q=a.ads;if(q&&typeof q==='object')adv.ads={on:!!q.on,btn:[1,2,3].includes(q.btn)?q.btn:2,ms:nIn(q.ms,150,0,500),ease:[0,1,2].includes(q.ease)?q.ease:1,scale:nIn(q.scale,70,20,200),op:nIn(q.op,100,5,100),rot:nIn(q.rot,0,-180,180),x:nIn(q.x,0,-40,40),y:nIn(q.y,0,-40,40)}}
+ return {...out,adv}}
+async function copyProf(nm){
+ if(!isPrem())return needPrem('Eksport profili');
+ try{await navigator.clipboard.writeText('ICEEP1:'+b64e(JSON.stringify(profiles[nm])));toast('Skopiowano kod profilu „'+nm+'”')}catch(e){toast('Nie udało się skopiować do schowka')}}
+async function importProf(){
+ if(!isPrem())return needPrem('Import profili');
+ let t='';try{t=(await navigator.clipboard.readText()).trim()}catch(e){return toast('Nie można odczytać schowka')}
+ if(!t.startsWith('ICEEP1:'))return toast('W schowku nie ma kodu profilu ICEE');
+ let p=null;try{p=cleanProf(JSON.parse(b64d(t.slice(7))))}catch(e){}
+ if(!p)return toast('Kod profilu jest uszkodzony');
+ const nm=await nameDlg('Importuj profil','Podaj nazwę dla importowanego profilu.',suggest(),'Importuj');
+ if(!nm)return;profiles[nm]=p;persist();renderProf();toast('Zaimportowano profil „'+nm+'”')}
+$('#pImp').onclick=importProf;
+
+async function renameProf(nm){
+ const n=await nameDlg('Zmień nazwę','Nowa nazwa dla profilu „'+nm+'”.',nm,'Zapisz',nm);
+ if(!n||n===nm)return;const o={};for(const k of Object.keys(profiles))o[k===nm?n:k]=profiles[k];profiles=o;if(curProf===nm)curProf=n;KB.binds.forEach(b=>{if(b.prof===nm)b.prof=n});saveKB();persist();renderProf()}
+async function delProf(nm){
+ if(!(await ask('Usunąć profil?','Profil „'+nm+'” zostanie trwale usunięty. Tej operacji nie można cofnąć.','Usuń')))return;
+ delete profiles[nm];if(curProf===nm)curProf='';KB.binds.forEach(b=>{if(b.prof===nm)b.prof=''});saveKB();persist();renderProf();toast('Usunięto profil „'+nm+'”')}
+
+/* Crosshair: Nowy / Zapisz / Nadpisz */
+function pbar(){const c=$('#pcap');if(!c)return;
+ if(curProf){c.innerHTML='Profil: <b></b>'+(dirty()?'<i class="mod" title="Niezapisane zmiany"></i>':'');c.querySelector('b').textContent=curProf}
+ else c.textContent='Brak aktywnego profilu';
+ const o=$('#bover');o.disabled=!curProf||!dirty();
+ o.title=curProf?'Zastąp profil „'+curProf+'” obecnymi ustawieniami':'Najpierw wybierz profil w zakładce Profiles'}
+$('#bnew').onclick=newCx;$('#bsave').onclick=saveNewProf;$('#bover').onclick=overwrite;
+
+/* zakładka Profile: wybieranie, zmiana nazwy, usuwanie */
+function renderProf(){pbar();const el=$('#pgrid');el.innerHTML='';const names=Object.keys(profiles);
+ $('#pCount').textContent=isPrem()?names.length+(names.length===1?' profil':' profili'):names.length+' / '+FREE.prof+' profili (wersja darmowa)';
+ if(!names.length){el.innerHTML='<div class="pempty">Nie masz jeszcze profili.<br>Ustaw celownik w zakładce Crosshair i zapisz go przyciskiem „Zapisz”.</div>';return}
+ names.forEach((nm,i)=>{const p=profiles[nm],act=nm===curProf,r=document.createElement('div');r.className='prow2';r.style.animationDelay=i*.04+'s';
+  r.innerHTML='<div class="pv">'+Scene.svg({...DEF,...p},p.adv,76,50)+'</div><div class="inf"><div class="nm"><span></span>'+(act?'<em class="tag">aktywny</em>':'')+'</div></div><div class="acts"><button class="btn sm g" data-a="u"></button><button class="ib" data-a="c" title="Kopiuj kod profilu (Premium)">'+ICO.cp+'</button><button class="ib" data-a="r" title="Zmień nazwę">'+ICO.ed+'</button><button class="ib d" data-a="d" title="Usuń">'+ICO.del+'</button></div>';
+  r.querySelector('.nm span').textContent=nm;
+  const u=r.querySelector('[data-a=u]');u.textContent=act?'Wczytaj':'Użyj';u.onclick=async()=>{if(act){loadProf(nm);toast('Wczytano „'+nm+'”')}else await useProf(nm)};
+  r.querySelector('[data-a=c]').onclick=()=>copyProf(nm);
+  r.querySelector('[data-a=r]').onclick=()=>renameProf(nm);
+  r.querySelector('[data-a=d]').onclick=()=>delProf(nm);
+  el.appendChild(r)})}
+renderProf();
+
+/* ===== Edytor zaawansowany ===== */
+const ED=$('#ed'),cv=$('#edCv'),LN={pixel:'Rysunek',image:'Obraz',rect:'Prostokąt',circle:'Okrąg',text:'Tekst'};
+const PAL=D.find(d=>d.k==='color').o;
+const IC={
+ move:'<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>',
+ pen:'<path d="M4 20l1-4L16 5a2.1 2.1 0 013 3L8 19l-4 1z"/>',
+ erase:'<path d="M8 20h11M5 15l9-9a2 2 0 013 0l2 2a2 2 0 010 3l-7 7H8l-3-3z"/>',
+ image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',
+ rect:'<rect x="4" y="5" width="16" height="14" rx="2"/>',
+ circle:'<circle cx="12" cy="12" r="8"/>',
+ text:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ eyeoff:'<path d="M3 3l18 18M10.6 5.1A10 10 0 0112 5c6 0 10 7 10 7a17 17 0 01-3.2 4M6.3 6.4A17 17 0 002 12s4 7 10 7a9.7 9.7 0 004-.9"/>'};
+const svgI=n=>'<svg viewBox="0 0 24 24">'+IC[n]+'</svg>';
+let sel='base',tool='move',brush=1,hist=[],hi=-1,drag=null,paint=null,ct=0,raf=0,fileMode='add',syncs=[],vz=1,vx=0,vy=0,pan=null,spc=false,lastE=null;
+const cur=()=>ADV.layers.find(l=>l.id===sel);
+function fixSel(){const ok=(sel==='base'&&ADV.base!==false)||!!cur();if(!ok)sel=ADV.layers.length?ADV.layers[ADV.layers.length-1].id:(ADV.base!==false?'base':'')}
+const canDel=()=>!!cur()||(sel==='base'&&ADV.base!==false);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+function mk(type,extra){const n=ADV.layers.filter(l=>l.type===type).length+1;
+ const b={id:'l'+Date.now().toString(36)+Math.floor(Math.random()*1e4),type,name:LN[type]+' '+n,x:0,y:0,s:1,rot:0,op:100,vis:true};
+ const d={pixel:{cs:2,px:{},color:C.color,ctr:true},image:{w:48,src:'',iw:1,ih:1},rect:{w:30,h:30,color:C.color,filled:true,sw:2},circle:{r:15,color:C.color,filled:false,sw:2},text:{text:'ICEE',fs:24,color:C.color}}[type];
+ return Object.assign(b,d,extra)}
+
+/* historia */
+function histBtns(){$('#edUndo').disabled=hi<=0;$('#edRedo').disabled=hi>=hist.length-1}
+function commit(){clearTimeout(ct);const j=JSON.stringify(ADV);if(hist[hi]===j)return;hist=hist.slice(0,hi+1);hist.push(j);if(hist.length>60)hist.shift();hi=hist.length-1;upd();histBtns()}
+const commitSoon=()=>{clearTimeout(ct);ct=setTimeout(commit,450)};
+function goHist(d){clearTimeout(ct);commit();const n=hi+d;if(n<0||n>=hist.length)return;hi=n;ADV=Object.assign(emptyAdv(),JSON.parse(hist[hi]));fixSel();upd();refresh();histBtns()}
+function liveEd(){drawEd();if(!raf)raf=requestAnimationFrame(()=>{raf=0;upd()})}
+
+/* otwieranie */
+function openEd(){ED.classList.add('open');vz=vzR=1;vx=vy=0;pan=null;spc=false;hist=[JSON.stringify(ADV)];hi=0;sel='';fixSel();tool='move';refresh();histBtns();syncTyping()}
+function closeEd(){commit();ED.classList.remove('open');upd();syncTyping()}
+$('#edOpen').onclick=()=>{if(!isPrem())return needPrem('Edytor zaawansowany');openEd()};$('#edBack').onclick=closeEd;
+
+/* Geometria płótna. 1 jednostka = u px, a u jest wielokrotnością 0.5, więc kratka 10 jednostek i piksel rysunku (2 jednostki) mają zawsze całkowitą liczbę pikseli ekranu.
+   Szerokość płótna S = 200·U + 1 jest nieparzysta: środek (0,0) wypada dokładnie na środku piksela, a linie siatki są względem niego symetryczne.
+   Siatka jest rysowana we współrzędnych ekranu (1 px, całkowite pozycje), dlatego linie są ostre i równe, bez rozmycia. */
+const VG={U:2,S:401,u:2,h:100};let vzR=1;
+function geo(){const av=Math.floor(Math.min(cv.clientWidth,cv.clientHeight))-16;VG.U=Math.max(.5,Math.floor((av-1)/100)/2);VG.S=200*VG.U+1}
+const snapZ=z=>Math.max(1,Math.round(VG.U*z*2)/2/VG.U);
+function view(){VG.u=VG.U*vz;VG.h=VG.S/(2*VG.u)}
+function drawEd(){if(!ED.classList.contains('open'))return;
+ geo();if(VG.S<81)return;vz=snapZ(vzR);view();clampView();
+ const S=VG.S,u=VG.u,h=VG.h,m=(S-1)/2,x0=vx-h,y0=vy-h,x1=vx+h,y1=vy+h;
+ /* pozycja płótna zaokrąglona do pełnych pikseli ekranu (kontener może leżeć na ułamku piksela) */
+ const cr=cv.getBoundingClientRect(),pos=`left:${Math.floor((cv.clientWidth-S)/2)+Math.ceil(cr.left)-cr.left}px;top:${Math.floor((cv.clientHeight-S)/2)+Math.ceil(cr.top)-cr.top}px`;
+ const L=cur(),pg=!!L&&L.type==='pixel'&&tool!=='move'&&vz>=3;           /* siatka pikseli rysunku przy dużym zoomie */
+ const step=pg?10:vz>=16?1:vz>=6?2:vz>=2.5?5:10;
+ const fx=v=>m+Math.round((v-vx)*u),fy=v=>m+Math.round((v-vy)*u);
+ const ln=i=>Math.abs(i)===100?.22:i===0?.3:i%50===0?.12:i%10===0?.08:.05;
+ const T=clamp(fy(-100),0,S-1),B=clamp(fy(100),0,S-1)+1,Lf=clamp(fx(-100),0,S-1),R=clamp(fx(100),0,S-1)+1;
+ const add=(o,a,d)=>{o[a]=(o[a]||'')+d};
+ const paths=o=>Object.keys(o).map(a=>`<path d="${o[a]}" fill="none" stroke="#fff" stroke-opacity="${a}"/>`).join('');
+ const G={};
+ for(let v=Math.ceil(Math.max(-100,x0)/step)*step;v<=Math.min(100,x1);v+=step){const c=fx(v);if(c>=0&&c<S)add(G,ln(v),`M${c+.5} ${T}V${B}`)}
+ for(let v=Math.ceil(Math.max(-100,y0)/step)*step;v<=Math.min(100,y1);v+=step){const r=fy(v);if(r>=0&&r<S)add(G,ln(v),`M${Lf} ${r+.5}H${R}`)}
+ let gt='',vec='';
+ if(pg){const cell=(L.cs||2)*L.s;
+  if(cell*u>=3){
+   if(Math.round(L.rot||0)%90===0){const P={};   /* obrót o wielokrotność 90°: ta sama kratka, ostre linie ekranowe */
+    const po=L.ctr?.5:0;
+    for(let k=Math.ceil((x0-L.x)/cell+po);L.x+(k-po)*cell<=x1;k++){const c=fx(L.x+(k-po)*cell);if(c>=0&&c<S)add(P,.14,`M${c+.5} 0V${S}`)}
+    for(let k=Math.ceil((y0-L.y)/cell+po);L.y+(k-po)*cell<=y1;k++){const r=fy(L.y+(k-po)*cell);if(r>=0&&r<S)add(P,.14,`M0 ${r+.5}H${S}`)}
+    gt=`<svg class="gt" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" shape-rendering="crispEdges" style="${pos}">${paths(P)}</svg>`}
+   else{const cs=L.cs||2,a=-(L.rot||0)*Math.PI/180,co=Math.cos(a),si=Math.sin(a);let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9;   /* dowolny obrót: siatka wektorowa */
+    [[x0,y0],[x1,y0],[x0,y1],[x1,y1]].forEach(([X,Y])=>{const dx=X-L.x,dy=Y-L.y,lx=(dx*co-dy*si)/L.s,ly=(dx*si+dy*co)/L.s;mnx=Math.min(mnx,lx);mxx=Math.max(mxx,lx);mny=Math.min(mny,ly);mxy=Math.max(mxy,ly)});
+    const i0=Math.floor(mnx/cs),i1=Math.ceil(mxx/cs),j0=Math.floor(mny/cs),j1=Math.ceil(mxy/cs);
+    if(i1-i0<=200&&j1-j0<=200){let d='';const q=L.ctr?.5:0;for(let i=i0;i<=i1;i++)d+=`M${(i-q)*cs} ${mny}V${mxy}`;for(let j=j0;j<=j1;j++)d+=`M${mnx} ${(j-q)*cs}H${mxx}`;
+     vec=`<g transform="${Scene.xf(L)}"><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1" vector-effect="non-scaling-stroke"/></g>`}}}}
+ let top='';
+ if(L){const t=Scene.xf(L);
+  const bb=Scene.bbox(L);if(bb&&L.type!=='pixel'||bb&&tool==='move')top+=`<g transform="${t}"><rect x="${bb[0]-1}" y="${bb[1]-1}" width="${bb[2]-bb[0]+2}" height="${bb[3]-bb[1]+2}" fill="none" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/></g>`}
+ top+='<g id="edHv" style="display:none;pointer-events:none"><rect fill="#fff" fill-opacity=".5" stroke="#fff" stroke-width="1" vector-effect="non-scaling-stroke"/></g>';
+ const cu=pan?'grabbing':spc?'grab':tool==='move'?'default':'crosshair';
+ 
+ cv.querySelectorAll(':scope > svg').forEach(e=>e.remove());
+ cv.insertAdjacentHTML('afterbegin',
+  `<svg class="gb" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" shape-rendering="crispEdges" style="${pos}">${paths(G)}</svg>`+
+  `<svg id="edSv" width="${S}" height="${S}" viewBox="${vx-S/(2*u)} ${vy-S/(2*u)} ${S/u} ${S/u}" style="${pos};cursor:${cu}">${Scene.inner(C,ADV,'still')}${vec}${top}</svg>`+gt);
+ const z=Math.round(vz*100)+'%';$('#zv').textContent=z;
+ $('#edCap').textContent=pg?`1 piksel = ${+(L.cs*L.s).toFixed(2)} px · Zoom ${z}`:`1 kratka = ${step} px · Zoom ${z}`;
+ updHover()}
+
+/* panel warstw */
+function renderLayers(){const el=$('#edLayers');el.innerHTML='';
+ const row=(id,name,thumb,vis,onVis,mv)=>{const r=document.createElement('div');r.className='lr'+(id===sel?' on':'')+(vis?'':' off')+(mv?' mv':'');
+  r.innerHTML='<div class="th">'+thumb+'</div><div class="ln"></div>'+(onVis?'<button class="eyb" title="'+(vis?'Ukryj':'Pokaż')+'">'+svgI(vis?'eye':'eyeoff')+'</button>':'');
+  r.querySelector('.ln').textContent=name;
+  const eb=r.querySelector('.eyb');if(eb)eb.onclick=e=>{e.stopPropagation();onVis();commit();refresh()};
+  if(mv){r.title='Przeciągnij, aby zmienić kolejność';r.onpointerdown=e=>layerDrag(e,r,id,el)}else r.onclick=()=>pick(id);
+  el.appendChild(r)};
+ for(let i=ADV.layers.length-1;i>=0;i--){const l=ADV.layers[i];
+  row(l.id,l.name,Scene.svg(C,{base:false,layers:[{...l,x:0,y:0,s:1,rot:0,op:100,vis:true}]},34,60,'none'),l.vis!==false,()=>{l.vis=l.vis===false},true)}
+ if(ADV.base!==false)row('base','Celownik',Scene.svg(C,{base:true,layers:[]},34,50,'none'),true,null,false);
+ else{const b=document.createElement('button');b.className='ladd';b.textContent='+ Przywróć celownik podstawowy';b.onclick=()=>{ADV.base=true;sel='base';commit();refresh()};el.appendChild(b)}}
+function layerDrag(e,r,id,el){if(e.button!==0||e.target.closest('.eyb'))return;
+ const sy=e.clientY,rows=[...el.querySelectorAll('.lr.mv')];let on=false,q=0;
+ const mv=ev=>{if(!on&&Math.abs(ev.clientY-sy)<5)return;on=true;r.classList.add('drag');rows.forEach(x=>x.classList.remove('ti','tb'));
+  q=rows.findIndex(x=>{const b=x.getBoundingClientRect();return ev.clientY<b.top+b.height/2});if(q<0)q=rows.length;
+  rows[q<rows.length?q:rows.length-1].classList.add(q<rows.length?'ti':'tb')};
+ const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+  if(!on){pick(id);return}
+  const disp=[...ADV.layers].reverse(),p=disp.findIndex(l=>l.id===id),it=disp.splice(p,1)[0];disp.splice(q>p?q-1:q,0,it);
+  ADV.layers=disp.reverse();sel=id;commit();refresh()};
+ addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+function pick(id){sel=id;const L=cur();if(tool!=='move'&&(!L||L.type!=='pixel'))tool='move';refresh()}
+
+/* panel właściwości */
+function sec(t){const d=document.createElement('div');d.className='sec';d.textContent=t;return d}
+function ctl(html){const d=document.createElement('div');d.className='ctl';d.innerHTML=html;return d}
+/* Animacja celowania (ADS): zapisana w ADV.ads, więc trafia do profilu i do nakładki */
+const ADS0={on:false,btn:2,ms:150,ease:1,scale:70,op:100,rot:0,x:0,y:0},ADS_EZ=['linear','cubic-bezier(.2,.8,.2,1)','cubic-bezier(.34,1.56,.64,1)'];
+function adsPanel(P){
+ const A=()=>ADV.ads||(ADV.ads={...ADS0}),on=!!(ADV.ads&&ADV.ads.on);
+ P.appendChild(sec('Animacja celowania'));
+ const hn=document.createElement('p');hn.className='hint';hn.textContent='Gdy w grze przytrzymasz wybrany przycisk myszy, cały celownik płynnie przejdzie do stanu poniżej, a po puszczeniu wróci do normalnego. Celownik musi być widoczny na ekranie.';P.appendChild(hn);
+ const sw=document.createElement('div');sw.className='sw';sw.style.margin='0 0 6px';sw.innerHTML='<span>Włącz animację</span><div class="tg'+(on?' on':'')+'"></div>';
+ sw.querySelector('.tg').onclick=()=>{const a=A();a.on=!a.on;commit();renderProps()};P.appendChild(sw);
+ if(!on)return;
+ const seg2=(label,opts,vals,k)=>{const r=ctl(`<div class="top"><span>${label}</span></div><div class="seg">${opts.map(o=>`<button>${o}</button>`).join('')}</div>`);
+  const bs=[...r.querySelectorAll('button')],p=()=>bs.forEach((b,i)=>b.classList.toggle('on',vals[i]===A()[k]));p();
+  bs.forEach((b,i)=>b.onclick=()=>{A()[k]=vals[i];p();commit()});P.appendChild(r)};
+ const rg=(k,label,min,max,unit)=>{const r=ctl(`<div class="top"><span>${label}</span><output></output></div><input type="range" min="${min}" max="${max}" step="${k==='ms'?10:1}">`);
+  const i=r.querySelector('input'),o=r.querySelector('output'),a=A();
+  const sy=()=>{i.value=a[k];o.textContent=a[k]+unit;i.style.setProperty('--p',(a[k]-min)/(max-min)*100+'%')};sy();
+  i.oninput=()=>{a[k]=+i.value;sy()};i.onchange=commit;P.appendChild(r)};
+ seg2('Przycisk myszy',['Prawy','Lewy','Środkowy'],[2,1,3],'btn');
+ rg('scale','Rozmiar',20,200,'%');rg('rot','Obrót',-180,180,'°');rg('op','Przezroczystość',5,100,'%');rg('x','Przesunięcie X',-40,40,' px');rg('y','Przesunięcie Y',-40,40,' px');
+ seg2('Płynność',['Liniowo','Łagodnie','Sprężyście'],[0,1,2],'ease');rg('ms','Czas przejścia',0,500,' ms');
+ const pv=document.createElement('div');pv.innerHTML='<div class="adsBox"><div class="adsIn"></div></div><button class="btn pbt g" type="button">Przytrzymaj, aby podejrzeć</button>';
+ const inn=pv.querySelector('.adsIn'),bt=pv.querySelector('button');
+ const go=v=>{const a=A();if(v)inn.innerHTML=Scene.svg(C,ADV,120,60);const ez=ADS_EZ[a.ease|0]||ADS_EZ[1];
+  inn.style.transition=`transform ${a.ms}ms ${ez},opacity ${a.ms}ms ${ez}`;
+  inn.style.transform=v?`translate(${a.x}px,${a.y}px) rotate(${a.rot}deg) scale(${a.scale/100})`:'none';inn.style.opacity=v?a.op/100:1};
+ inn.innerHTML=Scene.svg(C,ADV,120,60);
+ bt.onpointerdown=e=>{bt.setPointerCapture(e.pointerId);go(true)};bt.onpointerup=bt.onpointercancel=()=>go(false);P.appendChild(pv);
+ const nt=document.createElement('p');nt.className='hint';nt.style.display='none';nt.textContent='Wykrywanie przycisku myszy w grze wymaga modułu uiohook-napi. W folderze projektu uruchom „npm install” i zrestartuj ICEE.';P.appendChild(nt);
+ bridge.hookOk().then(ok=>{if(!ok)nt.style.display=''}).catch(()=>{})}
+function renderProps(){const P=$('#edProps');P.innerHTML='';syncs=[];const L=cur();
+ const rng=(k,label,min,max,step,fmt)=>{const r=ctl(`<div class="top"><span>${label}</span><output></output></div><input type="range" min="${min}" max="${max}" step="${step||1}">`);
+  const i=r.querySelector('input'),o=r.querySelector('output'),f=fmt||(v=>v);
+  const sy=()=>{i.value=L[k];o.textContent=f(+L[k]);i.style.setProperty('--p',(L[k]-min)/(max-min)*100+'%')};sy();syncs.push(sy);
+  i.oninput=()=>{L[k]=+i.value;sy();liveEd();if(k==='cs'||k==='s')drawEd()};i.onchange=commit;P.appendChild(r)};
+ const col=label=>{const r=ctl(`<div class="top" style="margin:0;align-items:center"><span>${label}</span><div class="cpick rt"></div></div>`);
+  colorPicker(r.querySelector('.cpick'),PAL,()=>L.color,c=>{L.color=c;liveEd();renderLayers();commitSoon()});P.appendChild(r)};
+ const seg=(label,opts,get,set)=>{const r=ctl(`<div class="top"><span>${label}</span></div><div class="seg">${opts.map(o=>`<button>${o}</button>`).join('')}</div>`);
+  const bs=[...r.querySelectorAll('button')],p=()=>bs.forEach((b,i)=>b.classList.toggle('on',i===get()));p();bs.forEach((b,i)=>b.onclick=()=>{set(i);p()});P.appendChild(r)};
+ const btn=(t,f,cls)=>{const b=document.createElement('button');b.className='btn pbt '+(cls||'g');b.textContent=t;b.onclick=f;P.appendChild(b);return b};
+ if(!L){
+  if(sel==='base'&&ADV.base!==false){P.appendChild(sec('Celownik podstawowy'));
+   const h=document.createElement('p');h.className='hint';h.textContent='To celownik z zakładki Crosshair (styl, kolor, rozmiar). Możesz go usunąć i narysować własny od zera. Przywrócisz go przyciskiem w panelu warstw.';P.appendChild(h);
+   btn('Zmień jego ustawienia',closeEd);btn('Usuń celownik podstawowy',()=>$('#edDel').click())}
+  else{const h=document.createElement('p');h.className='hint';h.textContent='Nic nie jest zaznaczone. Wybierz warstwę albo dodaj nową z paska narzędzi (np. Rysuj).';P.appendChild(h)}
+  adsPanel(P);return}
+ const nm=document.createElement('input');nm.type='text';nm.className='nin';nm.value=L.name;nm.maxLength=24;
+ nm.oninput=()=>{L.name=nm.value;renderLayers()};nm.onchange=commit;P.appendChild(nm);
+ if(L.type==='pixel'){P.appendChild(sec('Rysunek'));col('Kolor pędzla');
+  seg('Pędzel',['1×1','2×2','3×3'],()=>brush-1,i=>{brush=i+1});
+  rng('cs','Rozmiar piksela',1,4,1,v=>v+' px');
+  btn('Wyczyść rysunek',()=>{L.px={};commit();refresh()})}
+ if(L.type==='image'){P.appendChild(sec('Obraz'));rng('w','Szerokość',8,200,1,v=>v+' px');btn('Zmień obraz',()=>{fileMode='replace';$('#edFile').click()})}
+ if(L.type==='rect'||L.type==='circle'){P.appendChild(sec('Kształt'));col('Kolor');
+  if(L.type==='rect'){rng('w','Szerokość',2,200,1);rng('h','Wysokość',2,200,1)}else rng('r','Promień',1,100,1);
+  seg('Styl',['Wypełniony','Obrys'],()=>L.filled?0:1,i=>{L.filled=i===0;commit();refresh()});
+  if(!L.filled)rng('sw','Grubość obrysu',1,12,1)}
+ if(L.type==='text'){P.appendChild(sec('Tekst'));
+  const t=ctl('<div class="top"><span>Treść</span></div><input type="text" maxlength="20" style="margin:0">');const ti=t.querySelector('input');ti.value=L.text;
+  ti.oninput=()=>{L.text=ti.value||' ';liveEd()};ti.onchange=commit;P.appendChild(t);col('Kolor');rng('fs','Rozmiar',8,80,1,v=>v+' px')}
+ P.appendChild(sec('Pozycja'));rng('x','X',-100,100,1);rng('y','Y',-100,100,1);rng('s','Skala',.2,4,.1,v=>(+v).toFixed(1)+'×');rng('rot','Obrót',-180,180,1,v=>v+'°');
+ P.appendChild(sec('Wygląd'));rng('op','Przezroczystość',5,100,1,v=>v+'%');
+ adsPanel(P);
+ }
+
+/* pasek narzędzi */
+function renderTb(){const T=$('#edTb');
+ const b=(id,ic,lab,key)=>`<button class="tbb${tool===id?' on':''}" data-t="${id}" title="${lab}${key?' ('+key+')':''}">${svgI(ic)}${lab}</button>`;
+ const a=(id,ic,lab)=>`<button class="tbb" data-add="${id}" title="Dodaj: ${lab}">${svgI(ic)}${lab}</button>`;
+ T.innerHTML=b('move','move','Przesuń','V')+b('pen','pen','Rysuj','B')+b('erase','erase','Gumka','E')+'<div class="tsep"></div>'+a('image','image','Obraz')+a('rect','rect','Prostokąt')+a('circle','circle','Okrąg')+a('text','text','Tekst');
+ T.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>setTool(x.dataset.t));
+ T.querySelectorAll('[data-add]').forEach(x=>x.onclick=()=>addLayer(x.dataset.add))}
+function setTool(t){
+ if(t!=='move'){let L=cur();if(!L||L.type!=='pixel'){L=[...ADV.layers].reverse().find(l=>l.type==='pixel');if(!L){L=mk('pixel');ADV.layers.push(L);commit()}sel=L.id}}
+ tool=t;refresh()}
+function addLayer(type){
+ if(type==='image'){fileMode='add';$('#edFile').click();return}
+ const L=mk(type);ADV.layers.push(L);sel=L.id;tool='move';commit();refresh()}
+$('#edAdd').onclick=()=>{const L=mk('pixel');ADV.layers.push(L);sel=L.id;tool='pen';commit();refresh()};
+$('#edFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+  const s=Math.min(1,128/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*s)),h=Math.max(1,Math.round(im.height*s)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);
+  const src=c.toDataURL('image/png'),uw=w>=h?48:Math.round(48*w/h);
+  if(fileMode==='replace'&&cur()&&cur().type==='image'){Object.assign(cur(),{src,iw:w,ih:h})}
+  else{const L=mk('image',{src,iw:w,ih:h,w:uw});ADV.layers.push(L);sel=L.id;tool='move'}
+  commit();refresh()};im.onerror=()=>toast('Nie udało się wczytać obrazu');im.src=r.result};r.readAsDataURL(f)};
+
+/* akcje w nagłówku */
+$('#edUndo').onclick=()=>goHist(-1);$('#edRedo').onclick=()=>goHist(1);
+$('#edDup').onclick=()=>{const L=cur();if(!L)return;const c=clone(L);c.id='l'+Date.now().toString(36);c.name=L.name+' kopia';c.x=clamp(c.x+6,-100,100);c.y=clamp(c.y+6,-100,100);ADV.layers.splice(ADV.layers.indexOf(L)+1,0,c);sel=c.id;commit();refresh()};
+$('#edDel').onclick=()=>{const L=cur();
+ if(L){const i=ADV.layers.indexOf(L);ADV.layers.splice(i,1);sel=ADV.layers.length?ADV.layers[Math.max(0,i-1)].id:''}
+ else if(sel==='base'&&ADV.base!==false){ADV.base=false;sel=''}
+ else return;
+ fixSel();if(tool!=='move'&&!cur())tool='move';commit();refresh()};
+function refresh(){drawEd();renderLayers();renderProps();renderTb();$('#edDup').disabled=!cur();$('#edDel').disabled=!canDel();
+ const L=cur();$('#edHint').textContent=tool==='move'?'Kliknij element, aby go zaznaczyć, i przeciągnij, aby przesunąć':(tool==='pen'?'Rysuj na płótnie (warstwa: '+(L?L.name:'')+')':'Gumka: klikaj lub przeciągaj po rysunku')}
+
+/* myszka na płótnie */
+function pt(e){const s=cv.querySelector('#edSv').getBoundingClientRect();return {x:vx+(e.clientX-s.left-VG.S/2)/VG.u,y:vy+(e.clientY-s.top-VG.S/2)/VG.u}}
+function cellAt(L,p){const a=-(L.rot||0)*Math.PI/180,dx=p.x-L.x,dy=p.y-L.y;
+ const o=L.ctr?.5:0;return {i:Math.floor((dx*Math.cos(a)-dy*Math.sin(a))/L.s/L.cs+o),j:Math.floor((dx*Math.sin(a)+dy*Math.cos(a))/L.s/L.cs+o)}}
+function stamp(L,i,j){const h=Math.floor(brush/2);for(let a=0;a<brush;a++)for(let b=0;b<brush;b++){const x=i-h+a,y=j-h+b;if(x<-100||x>99||y<-100||y>99)continue;const k=x+','+y;if(tool==='erase')delete L.px[k];else L.px[k]=L.color}}
+function strokeTo(L,c){const l=paint.last;if(l){const n=Math.max(Math.abs(c.i-l.i),Math.abs(c.j-l.j),1);for(let t=1;t<=n;t++)stamp(L,Math.round(l.i+(c.i-l.i)*t/n),Math.round(l.j+(c.j-l.j)*t/n))}else stamp(L,c.i,c.j);paint.last=c}
+/* widok: zoom i przesuwanie */
+function clampView(){const m=Math.max(0,100-VG.h),u=VG.u;vx=Math.round(clamp(vx,-m,m)*u)/u;vy=Math.round(clamp(vy,-m,m)*u)/u}
+function zoomAt(f,cx,cy){geo();const nr=clamp(vzR*f,1,32),nz=snapZ(nr);vzR=nr;if(Math.abs(nz-vz)<1e-9)return;const k=vz/nz;vx=cx-(cx-vx)*k;vy=cy-(cy-vy)*k;vz=nz;view();clampView();drawEd()}
+function resetView(){vz=vzR=1;vx=vy=0;drawEd()}
+/* podgląd komórki pod kursorem (rysowanie piksel po pikselu) */
+function updHover(){const g=cv.querySelector('#edHv');if(!g)return;const L=cur();
+ if(!lastE||!L||L.type!=='pixel'||tool==='move'||pan){g.style.display='none';return}
+ const c=cellAt(L,pt(lastE)),h=Math.floor(brush/2),r=g.firstChild,cs=L.cs||2;
+ g.setAttribute('transform',Scene.xf(L));const o=L.ctr?.5:0;r.setAttribute('x',(c.i-h-o)*cs);r.setAttribute('y',(c.j-h-o)*cs);r.setAttribute('width',brush*cs);r.setAttribute('height',brush*cs);
+ r.setAttribute('fill',tool==='erase'?'#ff5f57':L.color);g.style.display=''}
+cv.addEventListener('wheel',e=>{if(!ED.classList.contains('open')||!cv.querySelector('#edSv'))return;e.preventDefault();const p=pt(e);zoomAt(Math.exp(-e.deltaY*.0018),p.x,p.y)},{passive:false});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.querySelector('.zc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const z=b.dataset.z;if(z==='0')resetView();else zoomAt(z==='+'?1.5:1/1.5,vx,vy)};
+cv.addEventListener('pointerdown',e=>{if(e.target.closest('.zc')||!cv.querySelector('#edSv'))return;
+ if(e.button===1||e.button===2||(e.button===0&&spc)){e.preventDefault();pan={cx:e.clientX,cy:e.clientY,vx,vy};cv.setPointerCapture(e.pointerId);drawEd();return}
+ if(e.button!==0)return;const p=pt(e);
+ if(tool==='move'){const t=e.target.closest&&e.target.closest('[data-id]');if(t&&t.dataset.id!==sel){sel=t.dataset.id;refresh()}
+  const L=cur();if(L){drag={sx:p.x,sy:p.y,ox:L.x,oy:L.y};cv.setPointerCapture(e.pointerId)}}
+ else{const L=cur();if(!L||L.type!=='pixel')return;paint={last:null};cv.setPointerCapture(e.pointerId);strokeTo(L,cellAt(L,p));liveEd()}});
+cv.addEventListener('pointermove',e=>{lastE={clientX:e.clientX,clientY:e.clientY};
+ if(pan){vx=pan.vx-(e.clientX-pan.cx)/VG.u;vy=pan.vy-(e.clientY-pan.cy)/VG.u;clampView();drawEd();return}
+ if(!drag&&!paint){updHover();return}
+ const p=pt(e),L=cur();if(!L)return;
+ if(drag){L.x=clamp(Math.round(drag.ox+p.x-drag.sx),-100,100);L.y=clamp(Math.round(drag.oy+p.y-drag.sy),-100,100);syncs.forEach(f=>f())}
+ else strokeTo(L,cellAt(L,p));liveEd()});
+const endPtr=()=>{if(pan){pan=null;drawEd();return}if(drag||paint){drag=paint=null;commit();renderLayers()}};
+cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
+cv.addEventListener('pointerleave',()=>{if(!pan&&!paint&&!drag){lastE=null;updHover()}});
+addEventListener('resize',()=>drawEd());
+/* przerysuj po zmianie rozmiaru kontenera (np. po wczytaniu paska narzędzi) i po animacji otwarcia, żeby płótno leżało na pełnych pikselach */
+if(window.ResizeObserver)new ResizeObserver(()=>drawEd()).observe(cv);
+ED.addEventListener('animationend',e=>{if(e.target===ED)drawEd()});
+
+/* skróty w edytorze */
+addEventListener('keydown',e=>{if(!ED.classList.contains('open'))return;
+ if($('#cm').style.display==='flex'||$('#nm').style.display==='flex')return;
+ const tg=e.target;if(tg&&(tg.tagName==='TEXTAREA'||tg.tagName==='INPUT'&&tg.type!=='range'))return;
+ const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;
+ if(e.code==='Space'){e.preventDefault();if(!spc){spc=true;drawEd()}return}
+ if(c&&k==='z'){e.preventDefault();goHist(e.shiftKey?1:-1)}
+ else if(c&&k==='y'){e.preventDefault();goHist(1)}
+ else if(k==='delete'||k==='backspace'){if(canDel()){e.preventDefault();$('#edDel').click()}}
+ else if(!c&&k==='v')setTool('move');else if(!c&&k==='b')setTool('pen');else if(!c&&k==='e')setTool('erase');
+ else if(!c&&(k==='+'||k==='='))zoomAt(1.4,vx,vy);else if(!c&&(k==='-'||k==='_'))zoomAt(1/1.4,vx,vy);else if(!c&&k==='0')resetView();
+ else if(k==='escape')closeEd()});
+addEventListener('keyup',e=>{if(e.code==='Space'&&spc){spc=false;drawEd()}});
+addEventListener('blur',()=>{if(spc){spc=false;drawEd()}});
+
+/* Skrót klawiszowy */
+const HK=Object.assign({on:true,key:'F8'},st.get('hk',{}));
+const hkBtn=$('#hkBtn'),hkMsg=$('#hkMsg'),hkOn=$('#hkOn');let cap=false;
+const hkName=k=>k.replace('Super','Win').replace(/\+/g,' + ');
+const applyHK=()=>bridge.hotkey(HK.on?HK.key:'');
+function hkPaint(){hkOn.classList.toggle('on',HK.on);hkBtn.disabled=!HK.on;hkBtn.classList.remove('cap');hkBtn.textContent=HK.on?hkName(HK.key):'Wyłączony'}
+function accel(e){const m=[];if(e.ctrlKey)m.push('Ctrl');if(e.altKey)m.push('Alt');if(e.shiftKey)m.push('Shift');if(e.metaKey)m.push('Super');
+ const c=e.code;let k=null;
+ if(/^Key[A-Z]$/.test(c))k=c[3];else if(/^Digit\d$/.test(c))k=c[5];else if(/^F([1-9]|1\d|2[0-4])$/.test(c))k=c;else if(/^Numpad\d$/.test(c))k='num'+c[6];
+ else k=({ArrowUp:'Up',ArrowDown:'Down',ArrowLeft:'Left',ArrowRight:'Right',Space:'Space',Insert:'Insert',Delete:'Delete',Home:'Home',End:'End',PageUp:'PageUp',PageDown:'PageDown',Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/',Backslash:'\\'})[c]||null;
+ return k?[...m,k].join('+'):null}
+function endCap(msg){cap=false;syncTyping();hkPaint();applyHK();hkMsg.textContent=msg||'Kliknij i naciśnij nowy skrót'}
+hkBtn.onclick=()=>{if(!HK.on||cap)return;cap=true;syncTyping();bridge.hotkey('');hkBtn.classList.add('cap');hkBtn.textContent='Naciśnij klawisz…';hkMsg.textContent='Esc = anuluj'};
+hkOn.onclick=()=>{if(cap)endCap();HK.on=!HK.on;st.set('hk',HK);hkPaint();applyHK();hkMsg.textContent=HK.on?'Skrót włączony':'Skrót wyłączony. Użyj przełącznika Pokaż na ekranie'};
+addEventListener('keydown',async e=>{if(!cap)return;e.preventDefault();e.stopPropagation();
+ if(e.key==='Escape')return endCap();
+ if(['Control','Shift','Alt','Meta'].includes(e.key))return;
+ const k=accel(e);if(!k){hkMsg.textContent='Ten klawisz nie jest obsługiwany';return}
+ const prev=HK.key;HK.key=k;cap=false;bridge.hotkey(k).then(ok=>{
+  if(ok){st.set('hk',HK);endCap('Zapisano skrót: '+hkName(k))}else{HK.key=prev;endCap('Ten skrót jest zajęty przez inny program')}})},true);
+/* ===== Keybinds ===== */
+const kbList=$('#kbList');
+let kbCap=-1,kbFree={};
+const kbDup=(k,except)=>KB.binds.some((b,i)=>i!==except&&b.key===k)||(HK.on&&HK.key===k);
+function profSel(val,onch){const s=document.createElement('select');s.className='ksel';
+ s.add(new Option('— wybierz profil —',''));Object.keys(profiles).forEach(n=>s.add(new Option(n,n)));s.value=profiles[val]?val:'';s.onchange=()=>onch(s.value);return s}
+const kbPrev=nm=>{const p=profiles[nm];return p?Scene.svg({...DEF,...p},p.adv,40,50):''};
+function kbData(){const binds=[],map=[];
+ KB.binds.forEach((b,i)=>{const p=profiles[b.prof];if(b.key&&p){map.push(i);{const {adv:pa,...pr}=clone(p);binds.push({key:b.key,cfg:eff({...DEF,...pr},pa||emptyAdv())})}}});
+ return {binds,map}}
+async function syncKeys(){const d=kbData();let r=null;
+ try{r=await bridge.keys({binds:d.binds})}catch(e){}
+ kbFree={};if(r){(r.free||[]).forEach((f,j)=>{kbFree[d.map[j]]=f})}
+ renderKB()}
+function kbStart(i){if(cap)endCap();kbCap=i;syncTyping();bridge.hotkey('');renderKB()}
+function endKbCap(){kbCap=-1;syncTyping();applyHK();renderKB()}
+function renderKB(){kbList.innerHTML='';
+ if(!KB.binds.length)kbList.innerHTML='<div class="pempty">Nie masz jeszcze skrótów. Dodaj skrót, ustaw klawisz i wybierz profil celownika, który ma się pokazać.</div>';
+ KB.binds.forEach((b,i)=>{const r=document.createElement('div'),ok=!!(b.key&&profiles[b.prof]);r.className='kbr';
+  r.innerHTML='<button class="keybtn kk"></button><span class="ka">→</span><div class="kpv"></div><div class="ksw"></div><div class="kst"></div><button class="ib" data-a="t" title="Test: pokaż ten celownik"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button><button class="ib d" data-a="d" title="Usuń skrót">'+ICO.del+'</button>';
+  const kk=r.querySelector('.kk');kk.textContent=kbCap===i?'Naciśnij klawisz…':(b.key?hkName(b.key):'Ustaw klawisz');kk.classList.toggle('cap',kbCap===i);kk.onclick=()=>kbStart(i);
+  r.querySelector('.kpv').innerHTML=kbPrev(b.prof);
+  r.querySelector('.ksw').appendChild(profSel(b.prof,v=>{b.prof=v;saveKB();syncKeys()}));
+  const st2=r.querySelector('.kst');st2.textContent=!b.key?'brak klawisza':!profiles[b.prof]?'brak profilu':kbFree[i]===false?'zajęty przez inny program':'';
+  const t=r.querySelector('[data-a=t]');t.disabled=!ok;t.style.opacity=ok?'':'.3';t.onclick=()=>{if(ok)bridge.bindTest(b.key)};
+  r.querySelector('[data-a=d]').onclick=()=>{KB.binds.splice(i,1);if(kbCap===i)kbCap=-1;saveKB();syncKeys()};
+  kbList.appendChild(r)})}
+$('#kbAdd').onclick=()=>{if(!isPrem()&&KB.binds.length>=FREE.kb)return needPrem('Więcej niż '+FREE.kb+' skróty profili');KB.binds.push({key:'',prof:curProf&&profiles[curProf]?curProf:''});saveKB();kbStart(KB.binds.length-1)};
+addEventListener('keydown',e=>{if(kbCap<0)return;e.preventDefault();e.stopPropagation();
+ if(e.key==='Escape')return endKbCap();
+ if(['Control','Shift','Alt','Meta'].includes(e.key))return;
+ const k=accel(e);if(!k)return toast('Ten klawisz nie jest obsługiwany');
+ if(kbDup(k,kbCap))return toast('Ten skrót jest już używany');
+ KB.binds[kbCap].key=k;saveKB();kbCap=-1;syncTyping();applyHK();syncKeys()},true);
+{const _h=hkBtn.onclick;hkBtn.onclick=()=>{if(kbCap>=0)endKbCap();_h()}}
+/* skróty profili są globalne: na czas pisania w polach, ustawiania klawisza i pracy w edytorze wyłączamy je, żeby nie połykały klawiszy */
+let inField=false;
+const isField=t=>!!t&&(t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&!['range','checkbox','color','file','button'].includes(t.type)));
+function syncTyping(){bridge.typing(!!(cap||kbCap>=0||inField||ED.classList.contains('open')))}
+addEventListener('focusin',e=>{inField=isField(e.target);syncTyping()});
+addEventListener('focusout',()=>{inField=false;syncTyping()});
+addEventListener('focus',syncTyping);
+renderKB();
+
+hkPaint();applyHK();
+syncKeys();
+upd();
+renderLic();verifyLics();
+</script></body></html>
