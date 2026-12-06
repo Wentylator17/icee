@@ -6,3 +6,11 @@ git push origin v1.0.1
 
 Zmień wersję w package.json (np. "version": "1.0.1").
 Wpisz:
+
+git add .
+git commit -m "wersja 1.0.6"
+git push
+git tag -d v1.0.6
+git push origin :refs/tags/v1.0.6
+git tag v1.0.6
+git push origin v1.0.6
