@@ -27,6 +27,4 @@ window.api.onCx((c,o)=>{
  a.onfinish=()=>old.remove();
 });
 window.api.onAim(v=>{aimOn=v;applyAim(false)});
-/* globalne przesunięcie względem środka ekranu (px): działa na każdy profil i skrót */
-window.api.onOfs(o=>{host.style.margin=`${-150+(+o.y||0)}px 0 0 ${-150+(+o.x||0)}px`});
 </script></body></html>

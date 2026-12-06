@@ -207,7 +207,7 @@ input[type=range]::-webkit-slider-thumb{width:13px;height:13px;box-shadow:0 0 0 
 .edr{width:252px;flex:none;border-left:1px solid var(--ln);overflow:auto;padding:16px}
 .edc{flex:1;min-width:0;display:flex;flex-direction:column}
 #edCv{flex:1;min-height:0;min-width:0;overflow:hidden;display:grid;place-items:center;position:relative;touch-action:none;user-select:none;background:#08080a}
-#edCv svg{position:absolute;display:block}#edCv svg.gb{border-radius:4px;background:#0c0c0f;box-shadow:0 0 0 1px var(--ln)}#edCv svg.gt{pointer-events:none}
+#edCv svg{position:absolute;display:block}#edCv svg.gb{border-radius:4px;background:#0c0c0f;box-shadow:0 0 0 1px var(--ln)}#edCv svg.gpx{pointer-events:none}
 .adsBox{height:136px;border-radius:12px;background:#0c0c0f;display:grid;place-items:center;overflow:hidden;margin:8px 0}.adsIn{line-height:0;will-change:transform,opacity}
 .capt{position:absolute;left:14px;bottom:10px;font-size:11px;color:#5d5d68;pointer-events:none}
 .ph{display:flex;align-items:center;gap:8px;font:600 13px Outfit,Inter,sans-serif;padding:0 6px 10px}
@@ -383,10 +383,7 @@ body.prem #pbadge{display:flex}
     <div class="sw"><span>Pokaż na ekranie</span><div class="tg" id="tg"></div></div>
     <div class="sw" style="margin-top:22px"><span>Skrót klawiszowy</span><div class="tg" id="hkOn"></div></div>
     <button class="keybtn" id="hkBtn">F8</button>
-    <div class="key" id="hkMsg">Kliknij i naciśnij nowy skrót</div>
-    <div class="sw" style="margin-top:22px"><span>Przesunięcie na ekranie (px)</span></div>
-    <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><span class="key" style="margin:0">X</span><input type="number" id="ofX" min="-500" max="500" step="1" value="0" style="width:72px"><span class="key" style="margin:0">Y</span><input type="number" id="ofY" min="-500" max="500" step="1" value="0" style="width:72px"></div>
-    <div class="key">Dotyczy każdego celownika. Y dodatnie = w dół (np. 16)</div></div>
+    <div class="key" id="hkMsg">Kliknij i naciśnij nowy skrót</div></div>
    <div class="ctrls">
     <div class="psv"><div class="pcap" id="pcap"></div><div class="pbtns"><button class="btn sm g" id="bnew" title="Zacznij od czystego celownika">Nowy</button><button class="btn sm g" id="bsave" title="Zapisz obecny celownik jako nowy profil">Zapisz</button><button class="btn sm" id="bover">Nadpisz</button></div><div class="phelp"><b>Nowy</b>: czysty celownik · <b>Zapisz</b>: jako nowy profil · <b>Nadpisz</b>: aktualizuje aktywny profil</div></div>
     <div id="ctrls"></div>
@@ -509,7 +506,7 @@ async function checkKey(k){
  return {ok:true,exp,expired:exp<=Date.now()/1000,id:[...pl.slice(1,9)].map(x=>x.toString(16).padStart(2,'0')).join('')}}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const bridge=window.api||{appInfo(){return Promise.resolve({ver:'dev',packaged:false,upd:{s:'dev'}})},updCheck(){},updInstall(){},onUpd(){},cx(){},overlay(){},onOverlayState(){},win(){},hotkey(){return Promise.resolve(true)},keys(){return Promise.resolve({free:[]})},bindTest(){},offset(){},typing(){},openLink(u){window.open(u,'_blank')},hookOk(){return Promise.resolve(true)}};
+const bridge=window.api||{appInfo(){return Promise.resolve({ver:'dev',packaged:false,upd:{s:'dev'}})},updCheck(){},updInstall(){},onUpd(){},cx(){},overlay(){},onOverlayState(){},win(){},hotkey(){return Promise.resolve(true)},keys(){return Promise.resolve({free:[]})},bindTest(){},typing(){},openLink(u){window.open(u,'_blank')},hookOk(){return Promise.resolve(true)}};
 
 /* Potwierdzenie i powiadomienia */
 function ask(title,text,ok,danger=true){return new Promise(res=>{
@@ -681,7 +678,7 @@ const D=[
  {k:'color',l:'Kolor',t:'col',o:['#00ff88','#ffffff','#ff3b3b','#ffe14d','#00d5ff','#ff4de1','#a78bfa','#fb923c','#22d3ee','#000000'],v:'#00ff88'},
  {g:1,k:'len',l:'Długość',min:1,max:40,v:8},{k:'th',l:'Grubość',min:1,max:10,v:2},{k:'gap',l:'Przerwa',min:0,max:30,v:4},{k:'dot',l:'Kropka',min:0,max:8,v:0},
  {g:1,k:'ol',l:'Obrys',min:0,max:4,v:1},{k:'op',l:'Przezroczystość',min:10,max:100,v:100,u:'%'},
- {g:1,k:'ox',l:'Przesunięcie X',min:-20,max:20,v:0},{k:'oy',l:'Przesunięcie Y',min:-20,max:20,v:0},{k:'sx',l:'Kompensacja rozciągnięcia',min:60,max:160,v:100,u:'%'},
+ {g:1,k:'ox',l:'Przesunięcie X',min:-50,max:50,v:0},{k:'oy',l:'Przesunięcie Y',min:-50,max:50,v:0},{k:'sx',l:'Kompensacja rozciągnięcia',min:60,max:160,v:100,u:'%'},
  {g:1,k:'glow',l:'Poświata',min:0,max:20,v:0},{k:'gc',l:'Kolor poświaty',t:'col',o:['#00ff88','#ffffff','#ff3b3b','#ffe14d','#00d5ff','#ff4de1','#a78bfa','#fb923c','#22d3ee','#000000'],v:''},
  {g:1,k:'anim',l:'Animacja',t:'seg',o:['Brak','Pulsacja','Obrót','Mruganie','Tęcza'],v:'Brak'},{k:'spd',l:'Prędkość animacji',min:1,max:10,v:4}];
 const DEF=Object.fromEntries(D.filter(d=>d.k).map(d=>[d.k,d.v]));
@@ -896,7 +893,7 @@ function drawEd(){if(!ED.classList.contains('open'))return;
  const S=VG.S,u=VG.u,h=VG.h,m=(S-1)/2,x0=vx-h,y0=vy-h,x1=vx+h,y1=vy+h;
  /* pozycja płótna zaokrąglona do pełnych pikseli ekranu (kontener może leżeć na ułamku piksela) */
  const cr=cv.getBoundingClientRect(),pos=`left:${Math.floor((cv.clientWidth-S)/2)+Math.ceil(cr.left)-cr.left}px;top:${Math.floor((cv.clientHeight-S)/2)+Math.ceil(cr.top)-cr.top}px`;
- const L=cur(),pg=!!L&&L.type==='pixel'&&tool!=='move'&&vz>=3;           /* siatka pikseli rysunku przy dużym zoomie */
+ const L=cur(),pg=!!L&&L.type==='pixel'&&tool!=='move';           /* siatka pikseli rysunku (rysuje się, gdy kratka ma min. 3 px na ekranie) */
  const step=pg?10:vz>=16?1:vz>=6?2:vz>=2.5?5:10;
  const fx=v=>m+Math.round((v-vx)*u),fy=v=>m+Math.round((v-vy)*u);
  const ln=i=>Math.abs(i)===100?.22:i===0?.3:i%50===0?.12:i%10===0?.08:.05;
@@ -913,7 +910,7 @@ function drawEd(){if(!ED.classList.contains('open'))return;
     const po=L.ctr?.5:0;
     for(let k=Math.ceil((x0-L.x)/cell+po);L.x+(k-po)*cell<=x1;k++){const c=fx(L.x+(k-po)*cell);if(c>=0&&c<S)add(P,.14,`M${c+.5} 0V${S}`)}
     for(let k=Math.ceil((y0-L.y)/cell+po);L.y+(k-po)*cell<=y1;k++){const r=fy(L.y+(k-po)*cell);if(r>=0&&r<S)add(P,.14,`M0 ${r+.5}H${S}`)}
-    gt=`<svg class="gt" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" shape-rendering="crispEdges" style="${pos}">${paths(P)}</svg>`}
+    gt=`<svg class="gpx" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" shape-rendering="crispEdges" style="${pos}">${paths(P)}</svg>`}
    else{const cs=L.cs||2,a=-(L.rot||0)*Math.PI/180,co=Math.cos(a),si=Math.sin(a);let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9;   /* dowolny obrót: siatka wektorowa */
     [[x0,y0],[x1,y0],[x0,y1],[x1,y1]].forEach(([X,Y])=>{const dx=X-L.x,dy=Y-L.y,lx=(dx*co-dy*si)/L.s,ly=(dx*si+dy*co)/L.s;mnx=Math.min(mnx,lx);mxx=Math.max(mxx,lx);mny=Math.min(mny,ly);mxy=Math.max(mxy,ly)});
     const i0=Math.floor(mnx/cs),i1=Math.ceil(mxx/cs),j0=Math.floor(mny/cs),j1=Math.ceil(mxy/cs);
@@ -1054,14 +1051,15 @@ $('#edDel').onclick=()=>{const L=cur();
  else return;
  fixSel();if(tool!=='move'&&!cur())tool='move';commit();refresh()};
 function refresh(){drawEd();renderLayers();renderProps();renderTb();$('#edDup').disabled=!cur();$('#edDel').disabled=!canDel();
- const L=cur();$('#edHint').textContent=tool==='move'?'Kliknij element, aby go zaznaczyć, i przeciągnij, aby przesunąć':(tool==='pen'?'Rysuj na płótnie (warstwa: '+(L?L.name:'')+')':'Gumka: klikaj lub przeciągaj po rysunku')}
+ const L=cur();$('#edHint').textContent=tool==='move'?'Kliknij element, aby go zaznaczyć, i przeciągnij, aby przesunąć':(tool==='pen'?'Rysuj na płótnie (warstwa: '+(L?L.name:'')+') · LPM rysuje, PPM kasuje, Shift = prosta linia, Spacja lub środkowy przycisk = przesuwanie':'Gumka: klikaj lub przeciągaj po rysunku')}
 
 /* myszka na płótnie */
 function pt(e){const s=cv.querySelector('#edSv').getBoundingClientRect();return {x:vx+(e.clientX-s.left-VG.S/2)/VG.u,y:vy+(e.clientY-s.top-VG.S/2)/VG.u}}
 function cellAt(L,p){const a=-(L.rot||0)*Math.PI/180,dx=p.x-L.x,dy=p.y-L.y;
  const o=L.ctr?.5:0;return {i:Math.floor((dx*Math.cos(a)-dy*Math.sin(a))/L.s/L.cs+o),j:Math.floor((dx*Math.sin(a)+dy*Math.cos(a))/L.s/L.cs+o)}}
-function stamp(L,i,j){const h=Math.floor(brush/2);for(let a=0;a<brush;a++)for(let b=0;b<brush;b++){const x=i-h+a,y=j-h+b;if(x<-100||x>99||y<-100||y>99)continue;const k=x+','+y;if(tool==='erase')delete L.px[k];else L.px[k]=L.color}}
-function strokeTo(L,c){const l=paint.last;if(l){const n=Math.max(Math.abs(c.i-l.i),Math.abs(c.j-l.j),1);for(let t=1;t<=n;t++)stamp(L,Math.round(l.i+(c.i-l.i)*t/n),Math.round(l.j+(c.j-l.j)*t/n))}else stamp(L,c.i,c.j);paint.last=c}
+let lastCell=null;
+function stamp(L,i,j){const h=Math.floor(brush/2);for(let a=0;a<brush;a++)for(let b=0;b<brush;b++){const x=i-h+a,y=j-h+b;if(x<-100||x>99||y<-100||y>99)continue;const k=x+','+y;if(tool==='erase'||(paint&&paint.er))delete L.px[k];else L.px[k]=L.color}}
+function strokeTo(L,c){const l=paint.last;if(l){const n=Math.max(Math.abs(c.i-l.i),Math.abs(c.j-l.j),1);for(let t=1;t<=n;t++)stamp(L,Math.round(l.i+(c.i-l.i)*t/n),Math.round(l.j+(c.j-l.j)*t/n))}else stamp(L,c.i,c.j);paint.last=c;lastCell={i:c.i,j:c.j,id:L.id}}
 /* widok: zoom i przesuwanie */
 function clampView(){const m=Math.max(0,100-VG.h),u=VG.u;vx=Math.round(clamp(vx,-m,m)*u)/u;vy=Math.round(clamp(vy,-m,m)*u)/u}
 function zoomAt(f,cx,cy){geo();const nr=clamp(vzR*f,1,32),nz=snapZ(nr);vzR=nr;if(Math.abs(nz-vz)<1e-9)return;const k=vz/nz;vx=cx-(cx-vx)*k;vy=cy-(cy-vy)*k;vz=nz;view();clampView();drawEd()}
@@ -1071,16 +1069,19 @@ function updHover(){const g=cv.querySelector('#edHv');if(!g)return;const L=cur()
  if(!lastE||!L||L.type!=='pixel'||tool==='move'||pan){g.style.display='none';return}
  const c=cellAt(L,pt(lastE)),h=Math.floor(brush/2),r=g.firstChild,cs=L.cs||2;
  g.setAttribute('transform',Scene.xf(L));const o=L.ctr?.5:0;r.setAttribute('x',(c.i-h-o)*cs);r.setAttribute('y',(c.j-h-o)*cs);r.setAttribute('width',brush*cs);r.setAttribute('height',brush*cs);
- r.setAttribute('fill',tool==='erase'?'#ff5f57':L.color);g.style.display=''}
+ r.setAttribute('fill',(tool==='erase'||(paint&&paint.er))?'#ff5f57':L.color);g.style.display=''}
 cv.addEventListener('wheel',e=>{if(!ED.classList.contains('open')||!cv.querySelector('#edSv'))return;e.preventDefault();const p=pt(e);zoomAt(Math.exp(-e.deltaY*.0018),p.x,p.y)},{passive:false});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.querySelector('.zc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const z=b.dataset.z;if(z==='0')resetView();else zoomAt(z==='+'?1.5:1/1.5,vx,vy)};
 cv.addEventListener('pointerdown',e=>{if(e.target.closest('.zc')||!cv.querySelector('#edSv'))return;
- if(e.button===1||e.button===2||(e.button===0&&spc)){e.preventDefault();pan={cx:e.clientX,cy:e.clientY,vx,vy};cv.setPointerCapture(e.pointerId);drawEd();return}
- if(e.button!==0)return;const p=pt(e);
+ const Lp=cur(),pxTool=tool!=='move'&&!!Lp&&Lp.type==='pixel';
+ if(e.button===1||(e.button===2&&!pxTool)||(e.button===0&&spc)){e.preventDefault();pan={cx:e.clientX,cy:e.clientY,vx,vy};cv.setPointerCapture(e.pointerId);drawEd();return}
+ if(e.button!==0&&!(e.button===2&&pxTool))return;const p=pt(e);
  if(tool==='move'){const t=e.target.closest&&e.target.closest('[data-id]');if(t&&t.dataset.id!==sel){sel=t.dataset.id;refresh()}
   const L=cur();if(L){drag={sx:p.x,sy:p.y,ox:L.x,oy:L.y};cv.setPointerCapture(e.pointerId)}}
- else{const L=cur();if(!L||L.type!=='pixel')return;paint={last:null};cv.setPointerCapture(e.pointerId);strokeTo(L,cellAt(L,p));liveEd()}});
+ else{const L=cur();if(!L||L.type!=='pixel')return;e.preventDefault();
+  paint={last:(e.shiftKey&&lastCell&&lastCell.id===L.id)?{i:lastCell.i,j:lastCell.j}:null,er:e.button===2};   /* PPM = gumka, Shift = linia prosta */
+  cv.setPointerCapture(e.pointerId);strokeTo(L,cellAt(L,p));liveEd()}});
 cv.addEventListener('pointermove',e=>{lastE={clientX:e.clientX,clientY:e.clientY};
  if(pan){vx=pan.vx-(e.clientX-pan.cx)/VG.u;vy=pan.vy-(e.clientY-pan.cy)/VG.u;clampView();drawEd();return}
  if(!drag&&!paint){updHover();return}
@@ -1173,13 +1174,6 @@ addEventListener('focusin',e=>{inField=isField(e.target);syncTyping()});
 addEventListener('focusout',()=>{inField=false;syncTyping()});
 addEventListener('focus',syncTyping);
 renderKB();
-
-/* globalne przesunięcie celownika względem środka ekranu */
-const OFS=Object.assign({x:0,y:0},st.get('ofs',{}));
-const ofX=$('#ofX'),ofY=$('#ofY');ofX.value=OFS.x|0;ofY.value=OFS.y|0;
-const ofsApply=()=>{OFS.x=clamp(Math.round(+ofX.value||0),-500,500);OFS.y=clamp(Math.round(+ofY.value||0),-500,500);st.set('ofs',OFS);bridge.offset&&bridge.offset(OFS.x,OFS.y)};
-ofX.oninput=ofY.oninput=ofsApply;
-bridge.offset&&bridge.offset(OFS.x,OFS.y);
 
 hkPaint();applyHK();
 syncKeys();

@@ -95,7 +95,6 @@ function makeTray() {
 
 /* Skróty profili (Keybinds): wciśnięcie klawisza podmienia celownik */
 let toggleKey = 'F8', binds = [], curBind = null;
-let ofs = { x: 0, y: 0 };                 // globalne przesunięcie celownika względem środka ekranu (px)
 let typing = false, winFocused = true;   // gdy okno ICEE jest aktywne i trwa pisanie / ustawianie klawisza, skróty profili są wyłączone
 
 /* Animacja celowania (ADS) z edytora: przytrzymanie przycisku myszy zmienia wygląd celownika */
@@ -157,7 +156,6 @@ function syncAim() {
   if (aiming && !aimWant) { aiming = false; sendAim(); }
 }
 function push(fade) {
-  if (ov) ov.webContents.send('ofs', ofs);
   if (ov && cfg) ov.webContents.send('cx', cfg, { fade: !!fade, ms: 120 });
   syncAim();
 }
@@ -215,8 +213,16 @@ app.whenReady().then(() => {
   if (hook) {
     hook.on('keydown', e => {
       if (!binds.length || hookFail || (typing && winFocused)) return;
-      const b = binds.find(x => x.sc === e.keycode && x.m.ctrl === !!e.ctrlKey && x.m.alt === !!e.altKey && x.m.shift === !!e.shiftKey && x.m.meta === !!e.metaKey);
-      if (b && b.key !== toggleKey) fireBind(b);
+      /* wymagane modyfikatory muszą być wciśnięte, ale dodatkowo trzymane Shift/Ctrl/Alt nie przeszkadzają;
+         przy kilku pasujących wygrywa najbardziej szczegółowy (np. Shift+1 przed samym 1) */
+      const n = m => (m.ctrl ? 1 : 0) + (m.alt ? 1 : 0) + (m.shift ? 1 : 0) + (m.meta ? 1 : 0);
+      let b = null;
+      for (const x of binds) {
+        if (x.sc !== e.keycode || x.key === toggleKey) continue;
+        if ((x.m.ctrl && !e.ctrlKey) || (x.m.alt && !e.altKey) || (x.m.shift && !e.shiftKey) || (x.m.meta && !e.metaKey)) continue;
+        if (!b || n(x.m) > n(b.m)) b = x;
+      }
+      if (b) fireBind(b);
     });
     hook.on('mousedown', e => { const a = ads(); if (ov && a && !aiming && e.button === (a.btn || 2)) { aiming = true; aimBtn = e.button; sendAim(); } });
     hook.on('mouseup', e => { if (aiming && e.button === aimBtn) { aiming = false; sendAim(); } });
@@ -228,29 +234,6 @@ app.whenReady().then(() => {
   ipcMain.on('notif-click', () => { closeNotif(); showWin(); });
   ipcMain.on('notif-done', () => closeNotif());
   ipcMain.on('menu-act', (_, a) => { closeMenu(); if (a === 'open') showWin(); else if (a === 'quit') quitApp(); });
-  ipcMain.on('ofs', (_, x, y) => {
-    const n = v => Math.max(-500, Math.min(500, Math.round(+v || 0)));
-    ofs = { x: n(x), y: n(y) };
-    if (ov) ov.webContents.send('ofs', ofs);
-  });
-  ipcMain.on('bind-test', (_, k) => { const b = binds.find(x => x.key === k); if (b) fireBind(b); });
-  ipcMain.on('open-link', (_, u) => { if (typeof u === 'string' && /^https:\/\/discord\.gg\//.test(u)) shell.openExternal(u); });   // tylko link Discorda
-  ipcMain.on('typing', (_, v) => { typing = !!v; bindKey(toggleKey); });
-  ipcMain.handle('hook-ok', () => !!hook);
-  ipcMain.handle('app-info', () => ({ ver: app.getVersion(), packaged: app.isPackaged, upd }));
-  ipcMain.on('upd-check', () => { if (upd.s !== 'checking' && upd.s !== 'downloading') checkUpd(); });
-  ipcMain.on('upd-install', () => { if (autoUpdater && upd.s === 'ready') { quitting = true; globalShortcut.unregisterAll(); autoUpdater.quitAndInstall(true, true); } });
-  ipcMain.handle('hotkey', (_, k) => bindKey(k));
-  ipcMain.handle('keys', (_, o) => {
-    binds = ((o && o.binds) || []).filter(b => b && b.key && b.cfg).map(parseBind);
-    syncAim();
-    if (hook && !hookFail) { bindKey(toggleKey); return { free: binds.map(() => true) }; }   // hook nie zajmuje klawiszy
-    // sprawdź, które klawisze są wolne (nie zajęte przez inny program)
-    globalShortcut.unregisterAll();
-    const free = binds.map(b => { let ok = false; try { ok = globalShortcut.register(b.key, () => {}); } catch (e) {} return ok; });
-    bindKey(toggleKey);
-    return { free };
-  });
   /* zmiana rozdzielczości (np. gra przełącza ekran na 1440x1080): dopasuj nakładkę do aktualnego ekranu, żeby środek się zgadzał */
   const refit = () => { if (ov) ov.setBounds(screen.getPrimaryDisplay().bounds); };
   screen.on('display-metrics-changed', refit);

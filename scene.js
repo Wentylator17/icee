@@ -32,7 +32,7 @@ function bbox(l){switch(l.type){
 
 let UID=0;
 function layersSvg(c,adv){let s='';
- if(!adv||adv.base!==false)s+=`<g data-id="base" opacity="${c.op/100}"><g transform="translate(${c.ox} ${c.oy}) scale(${c.sx/100} 1)">${cross(c)}</g></g>`;
+ if(!adv||adv.base!==false)s+=`<g data-id="base" opacity="${c.op/100}"><g transform="scale(${c.sx/100} 1)">${cross(c)}</g></g>`;
  ((adv&&adv.layers)||[]).forEach(l=>{if(l.vis===false)return;s+=`<g data-id="${l.id}" transform="${xf(l)}" opacity="${l.op/100}">${body(l)}</g>`});
  return s}
 
@@ -56,7 +56,12 @@ function fxWrap(c,s,mode){
  if(A)s=`<g>${A}${s}</g>`;
  return `${defs}<g${at}>${s}</g>`}
 
-function inner(c,adv,mode){return fxWrap(c,layersSvg(c,adv),mode||'full')}
+/* Przesunięcie X/Y (suwaki w zakładce Celownik) przesuwa CAŁY celownik: bazę i wszystkie warstwy (też rysunek piksel po pikselu).
+   Dotyczy widoku docelowego (podgląd, nakładka, profile). W edytorze ('still') i miniaturach warstw ('none') współrzędne zostają bez przesunięcia. */
+function inner(c,adv,mode){mode=mode||'full';let s=fxWrap(c,layersSvg(c,adv),mode);
+ const ox=+c.ox||0,oy=+c.oy||0;
+ if(mode==='full'&&(ox||oy))s=`<g transform="translate(${ox} ${oy})">${s}</g>`;
+ return s}
 
 /* size: liczba px lub '100%'; ext: połowa widocznego obszaru w jednostkach (1 jednostka = 1 px na ekranie przy ext=size/2) */
 function svg(c,adv,size,ext,mode){ext=ext||100;
