@@ -234,6 +234,24 @@ app.whenReady().then(() => {
   ipcMain.on('notif-click', () => { closeNotif(); showWin(); });
   ipcMain.on('notif-done', () => closeNotif());
   ipcMain.on('menu-act', (_, a) => { closeMenu(); if (a === 'open') showWin(); else if (a === 'quit') quitApp(); });
+  ipcMain.on('bind-test', (_, k) => { const b = binds.find(x => x.key === k); if (b) fireBind(b); });
+  ipcMain.on('open-link', (_, u) => { if (typeof u === 'string' && /^https:\/\/discord\.gg\//.test(u)) shell.openExternal(u); });   // tylko link Discorda
+  ipcMain.on('typing', (_, v) => { typing = !!v; bindKey(toggleKey); });
+  ipcMain.handle('hook-ok', () => !!hook);
+  ipcMain.handle('app-info', () => ({ ver: app.getVersion(), packaged: app.isPackaged, upd }));
+  ipcMain.on('upd-check', () => { if (upd.s !== 'checking' && upd.s !== 'downloading') checkUpd(); });
+  ipcMain.on('upd-install', () => { if (autoUpdater && upd.s === 'ready') { quitting = true; globalShortcut.unregisterAll(); autoUpdater.quitAndInstall(true, true); } });
+  ipcMain.handle('hotkey', (_, k) => bindKey(k));
+  ipcMain.handle('keys', (_, o) => {
+    binds = ((o && o.binds) || []).filter(b => b && b.key && b.cfg).map(parseBind);
+    syncAim();
+    if (hook && !hookFail) { bindKey(toggleKey); return { free: binds.map(() => true) }; }   // hook nie zajmuje klawiszy
+    // zapasowo (bez hooka): sprawdź, które klawisze są wolne (nie zajęte przez inny program)
+    globalShortcut.unregisterAll();
+    const free = binds.map(b => { let ok = false; try { ok = globalShortcut.register(b.key, () => {}); } catch (e) {} return ok; });
+    bindKey(toggleKey);
+    return { free };
+  });
   /* zmiana rozdzielczości (np. gra przełącza ekran na 1440x1080): dopasuj nakładkę do aktualnego ekranu, żeby środek się zgadzał */
   const refit = () => { if (ov) ov.setBounds(screen.getPrimaryDisplay().bounds); };
   screen.on('display-metrics-changed', refit);
