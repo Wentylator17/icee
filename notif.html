@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:"Segoe UI",Inter,Arial,sans-serif;user-select:none;cursor:pointer}
+.card{position:absolute;inset:12px;border-radius:18px;background:linear-gradient(135deg,#12141b,#0a0b0f);
+ box-shadow:0 12px 32px rgba(0,0,0,.6),0 0 0 1px rgba(124,196,255,.2),0 0 44px rgba(74,168,255,.22);
+ overflow:hidden;display:flex;align-items:center;gap:14px;padding:0 18px 3px;
+ animation:in .65s cubic-bezier(.2,1.25,.35,1) both}
+.card.out{animation:out .4s cubic-bezier(.55,0,.85,.4) both}
+@keyframes in{from{transform:translateX(125%) scale(.88);opacity:0}55%{opacity:1}to{transform:none;opacity:1}}
+@keyframes out{to{transform:translateX(125%) scale(.9);opacity:0}}
+.card::before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(124,196,255,.16) 50%,transparent 65%);
+ transform:translateX(-110%);animation:shine 1.3s .55s ease-out forwards;pointer-events:none}
+@keyframes shine{to{transform:translateX(110%)}}
+.ico{position:relative;width:52px;height:52px;flex:none}
+.ico img{position:relative;z-index:1;width:52px;height:52px;animation:pop .75s .25s cubic-bezier(.3,1.6,.5,1) both,float 3s 1s ease-in-out infinite}
+@keyframes pop{from{transform:scale(0) rotate(-50deg)}to{transform:none}}
+@keyframes float{50%{transform:translateY(-3px)}}
+.ico i{position:absolute;inset:-3px;border-radius:50%;border:2px solid rgba(124,196,255,.6);opacity:0;animation:ring 1.9s .7s ease-out infinite}
+.ico i:nth-child(2){animation-delay:1.65s}
+@keyframes ring{from{transform:scale(.75);opacity:.9}to{transform:scale(1.55);opacity:0}}
+.tx{min-width:0;flex:1}
+.t{color:#fff;font-weight:700;font-size:15.5px;letter-spacing:.2px;animation:txt .5s .4s both}
+.s{color:#8e95a6;font-size:12px;line-height:1.4;margin-top:3px;animation:txt .5s .5s both}
+.s b{color:#9bd6ff;font-weight:600}
+@keyframes txt{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.arr{flex:none;width:22px;height:22px;color:#7cc4ff;animation:txt .5s .6s both,nudge 1.1s 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translate(4px,4px)}}
+.bar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:left;
+ background:linear-gradient(90deg,#4aa8ff,#9be0ff);box-shadow:0 0 12px #4aa8ff;animation:bar 4.2s .7s linear forwards}
+@keyframes bar{to{transform:scaleX(0)}}
+</style></head><body>
+<div class="card" id="c">
+ <div class="ico"><i></i><i></i><img src="icon.png" alt=""></div>
+ <div class="tx"><div class="t">ICEE działa w tle</div><div class="s">Celownik nadal jest aktywny.<br>Kliknij, albo użyj ikony w <b>zasobniku</b>.</div></div>
+ <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 9v9H9"/></svg>
+ <div class="bar"></div>
+</div>
+<script>
+const c=document.getElementById('c');
+c.onclick=()=>window.api.notifClick();
+setTimeout(()=>c.classList.add('out'),4900);
+c.addEventListener('animationend',e=>{if(e.animationName==='out')window.api.notifDone()});
+</script></body></html>
