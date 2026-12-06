@@ -383,7 +383,10 @@ body.prem #pbadge{display:flex}
     <div class="sw"><span>Pokaż na ekranie</span><div class="tg" id="tg"></div></div>
     <div class="sw" style="margin-top:22px"><span>Skrót klawiszowy</span><div class="tg" id="hkOn"></div></div>
     <button class="keybtn" id="hkBtn">F8</button>
-    <div class="key" id="hkMsg">Kliknij i naciśnij nowy skrót</div></div>
+    <div class="key" id="hkMsg">Kliknij i naciśnij nowy skrót</div>
+    <div class="sw" style="margin-top:22px"><span>Przesunięcie na ekranie (px)</span></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><span class="key" style="margin:0">X</span><input type="number" id="ofX" min="-500" max="500" step="1" value="0" style="width:72px"><span class="key" style="margin:0">Y</span><input type="number" id="ofY" min="-500" max="500" step="1" value="0" style="width:72px"></div>
+    <div class="key">Dotyczy każdego celownika. Y dodatnie = w dół (np. 16)</div></div>
    <div class="ctrls">
     <div class="psv"><div class="pcap" id="pcap"></div><div class="pbtns"><button class="btn sm g" id="bnew" title="Zacznij od czystego celownika">Nowy</button><button class="btn sm g" id="bsave" title="Zapisz obecny celownik jako nowy profil">Zapisz</button><button class="btn sm" id="bover">Nadpisz</button></div><div class="phelp"><b>Nowy</b>: czysty celownik · <b>Zapisz</b>: jako nowy profil · <b>Nadpisz</b>: aktualizuje aktywny profil</div></div>
     <div id="ctrls"></div>
@@ -506,7 +509,7 @@ async function checkKey(k){
  return {ok:true,exp,expired:exp<=Date.now()/1000,id:[...pl.slice(1,9)].map(x=>x.toString(16).padStart(2,'0')).join('')}}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const bridge=window.api||{appInfo(){return Promise.resolve({ver:'dev',packaged:false,upd:{s:'dev'}})},updCheck(){},updInstall(){},onUpd(){},cx(){},overlay(){},onOverlayState(){},win(){},hotkey(){return Promise.resolve(true)},keys(){return Promise.resolve({free:[]})},bindTest(){},typing(){},openLink(u){window.open(u,'_blank')},hookOk(){return Promise.resolve(true)}};
+const bridge=window.api||{appInfo(){return Promise.resolve({ver:'dev',packaged:false,upd:{s:'dev'}})},updCheck(){},updInstall(){},onUpd(){},cx(){},overlay(){},onOverlayState(){},win(){},hotkey(){return Promise.resolve(true)},keys(){return Promise.resolve({free:[]})},bindTest(){},offset(){},typing(){},openLink(u){window.open(u,'_blank')},hookOk(){return Promise.resolve(true)}};
 
 /* Potwierdzenie i powiadomienia */
 function ask(title,text,ok,danger=true){return new Promise(res=>{
@@ -1170,6 +1173,13 @@ addEventListener('focusin',e=>{inField=isField(e.target);syncTyping()});
 addEventListener('focusout',()=>{inField=false;syncTyping()});
 addEventListener('focus',syncTyping);
 renderKB();
+
+/* globalne przesunięcie celownika względem środka ekranu */
+const OFS=Object.assign({x:0,y:0},st.get('ofs',{}));
+const ofX=$('#ofX'),ofY=$('#ofY');ofX.value=OFS.x|0;ofY.value=OFS.y|0;
+const ofsApply=()=>{OFS.x=clamp(Math.round(+ofX.value||0),-500,500);OFS.y=clamp(Math.round(+ofY.value||0),-500,500);st.set('ofs',OFS);bridge.offset&&bridge.offset(OFS.x,OFS.y)};
+ofX.oninput=ofY.oninput=ofsApply;
+bridge.offset&&bridge.offset(OFS.x,OFS.y);
 
 hkPaint();applyHK();
 syncKeys();

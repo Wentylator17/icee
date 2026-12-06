@@ -9,6 +9,8 @@ contextBridge.exposeInMainWorld('api', {
   win: a => ipcRenderer.send('win', a),
   cx: c => ipcRenderer.send('cx', c),
   overlay: on => ipcRenderer.send('overlay', on),
+  offset: (x, y) => ipcRenderer.send('ofs', x, y),
+  onOfs: cb => ipcRenderer.on('ofs', (_, o) => cb(o)),
   onCx: cb => ipcRenderer.on('cx', (_, c, o) => cb(c, o)),
   onAim: cb => ipcRenderer.on('aim', (_, v) => cb(!!v)),
   appInfo: () => ipcRenderer.invoke('app-info'),
