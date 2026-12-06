@@ -1,17 +1,27 @@
 name: Release
+
 on:
   push:
-    tags: ['v*']
+    tags:
+      - 'v*'
+
 permissions:
   contents: write
+
 jobs:
-  win:
+  release:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: npm install
-      - run: npx electron-builder --win nsis --publish always
+        with:
+          node-version: 20
+
+      - name: Instalacja zależności
+        run: npm ci
+
+      - name: Budowanie i publikacja wydania
+        run: npm run release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
